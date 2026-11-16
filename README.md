@@ -7,8 +7,12 @@ Trabajos del módulo **Diseño de Interfaces Web (DIW)** de 2º de DAW, curso 20
 | Carpeta | Qué hay |
 | --- | --- |
 | [Mi Instituto Diseño Interface (Fase2)](./Mi%20Instituto%20Dise%C3%B1o%20Interface%20%28Fase2%29) | Web sobre mi experiencia como alumno del instituto. Es el prototipo que hice en Figma en la fase 1, pasado a HTML5 y CSS3 |
+| [Tarea 1 - Introducción CSS](./Tarea%201%20-%20Introducci%C3%B3n%20CSS) | Formas de incluir CSS en un HTML, la etiqueta `link`, partes de una regla y buenas prácticas |
+| [Tarea 2 - Selectores](./Tarea%202%20-%20Selectores) | Ejercicios con los distintos tipos de selectores, especificidad y herencia |
+| [Tarea 3 - Unidades de medida y colores](./Tarea%203%20-%20Unidades%20de%20medida%20y%20colores) | Medidas relativas (em, ex, %), formas de escribir un color y canal alfa |
+| [Tarea en clase - Selectores avanzados](./Tarea%20en%20clase%20-%20Selectores%20avanzados) | Dar estilo a una página solo con selectores avanzados, sin clases ni ids |
 
-La carpeta tiene su propio README con el detalle de las páginas, las carpetas, las animaciones y los créditos.
+Cada carpeta tiene su propio README con lo que hay dentro.
 
 ## Ver la web
 
