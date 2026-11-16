@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width", initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* selector adyacente: el h2 que va justo después del h1 */
+        h1 + h2 { color: blue; }
+
+        /* pseudoelemento: primera letra del h1 */
+        h1::first-letter { font-size: 32px; color: orangered; }
+
+        /* pseudoclase: los p que son el último hijo de su padre */
+        p:last-child { color: green; font-weight: bold; }
+
+        /* selector de hijos: los p que son hijos directos de un div */
+        div > p { font-style: italic; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Universidad de Ingeniería</h1>
+        <h2>Cartagena</h2>
+        <h2>Comunidad de Murcia
+        <p>Bienvenidos a todos</p>
+    </h2>
+   </div>
+    <div>
+        <p>Buenos días</p>
+        <p>En este párrafo diré adios</p> 
+    </div> 
+</body>
+</html>
