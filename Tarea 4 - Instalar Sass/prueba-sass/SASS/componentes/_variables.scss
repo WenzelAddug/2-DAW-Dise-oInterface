@@ -1,0 +1,25 @@
+// Variables de la prueba
+// Llevan !default para poder cambiarlas sin tocar este archivo
+
+$color-principal: #3B6CA1 !default;
+$color-secundario: #2E7A61 !default;
+$color-peligro: #C0392B !default;
+$color-fondo: hsl(0, 0%, 94%) !default;
+$color-texto: #333333 !default;
+
+$fuente: Arial, sans-serif !default;
+$tamano-base: 16px !default;
+
+// Booleano para el @if de los botones
+$redondeado: true !default;
+
+// Mapa con los colores de los botones (se recorre con @each)
+$botones: (
+    primario: $color-principal,
+    secundario: $color-secundario,
+    peligro: $color-peligro
+) !default;
+
+// Medidas para la función de las barras
+$ancho-columna: 40px !default;
+$separacion: 10px !default;

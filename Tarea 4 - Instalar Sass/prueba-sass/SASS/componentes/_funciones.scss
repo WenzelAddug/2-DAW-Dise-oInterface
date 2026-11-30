@@ -1,0 +1,7 @@
+@use "variables" as *;
+
+// Función propia, como grid-width de los apuntes (SASS V)
+// Lleva el prefijo wa- (mis iniciales) para no confundirla con las de Sass
+@function wa-ancho-barra($n) {
+    @return $n * $ancho-columna + ($n - 1) * $separacion;
+}

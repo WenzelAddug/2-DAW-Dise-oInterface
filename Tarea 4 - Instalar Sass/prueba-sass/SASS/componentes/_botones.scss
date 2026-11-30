@@ -1,0 +1,34 @@
+// Módulo de botones, siguiendo las recomendaciones de alfonsomarin.com:
+// - solo tiene mixins, así que por sí solo no genera CSS
+// - el mixin principal (botones) va arriba y crea el juego de botones normal
+@use "variables" as *;
+@use "mixins" as *;
+
+// Mixin principal: crea un botón por cada color del mapa $botones
+@mixin botones {
+    @each $nombre, $color in $botones {
+        .boton-#{$nombre} {
+            @include boton($color);
+        }
+    }
+}
+
+// Estilos de un botón
+@mixin boton($color) {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 10px 20px;
+    color: #ffffff;
+    background-color: $color;
+    text-decoration: none;
+
+    @if $redondeado {
+        border-radius: 8px;
+    } @else {
+        border-radius: 0;
+    }
+
+    &:hover {
+        @include opacidad(80);
+    }
+}

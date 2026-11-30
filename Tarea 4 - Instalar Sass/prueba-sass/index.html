@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Sass en Linux</title>
+    <!-- Se enlaza el CSS generado por Sass, nunca el .scss -->
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <h1>Prueba de Sass en Linux</h1>
+        <p>Sass instalado por línea de comandos en una máquina virtual
+            de VirtualBox</p>
+        <span class="sello">¡Funciona!</span>
+    </header>
+
+    <nav class="menu">
+        <a href="#variables">Variables</a>
+        <a href="#mixins">Mixins</a>
+        <a href="#directivas">Directivas</a>
+        <a href="#funciones">Funciones</a>
+    </nav>
+
+    <main class="contenedor">
+        <section id="variables" class="tarjeta">
+            <h2>Variables y anidación</h2>
+            <p>Los colores y la fuente de esta página salen de las
+                variables del archivo _variables.scss.</p>
+        </section>
+
+        <section id="mixins" class="tarjeta">
+            <h2>Mixins y @extend</h2>
+            <p class="aviso">Aviso normal: el CSS se ha generado bien.</p>
+            <p class="aviso-grave">Aviso grave: hereda los estilos de
+                .aviso con @extend.</p>
+        </section>
+
+        <section id="directivas" class="tarjeta">
+            <h2>Directivas de control</h2>
+            <p>Estos botones se crean con @each y @if.</p>
+            <a href="#" class="boton-primario">Primario</a>
+            <a href="#" class="boton-secundario">Secundario</a>
+            <a href="#" class="boton-peligro">Peligro</a>
+        </section>
+
+        <section id="funciones" class="tarjeta">
+            <h2>Funciones</h2>
+            <p>El ancho de cada barra lo calcula una función propia
+                dentro de un bucle @for.</p>
+            <div class="barra barra-1">1</div>
+            <div class="barra barra-2">2</div>
+            <div class="barra barra-3">3</div>
+            <div class="barra barra-4">4</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wenzel Addug · 2º DAW · Diseño de Interfaces Web</p>
+    </footer>
+</body>
+</html>

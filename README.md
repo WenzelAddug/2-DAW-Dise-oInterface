@@ -10,6 +10,7 @@ Trabajos del módulo **Diseño de Interfaces Web (DIW)** de 2º de DAW, curso 20
 | [Tarea 1 - Introducción CSS](./Tarea%201%20-%20Introducci%C3%B3n%20CSS) | Formas de incluir CSS en un HTML, la etiqueta `link`, partes de una regla y buenas prácticas |
 | [Tarea 2 - Selectores](./Tarea%202%20-%20Selectores) | Ejercicios con los distintos tipos de selectores, especificidad y herencia |
 | [Tarea 3 - Unidades de medida y colores](./Tarea%203%20-%20Unidades%20de%20medida%20y%20colores) | Medidas relativas (em, ex, %), formas de escribir un color y canal alfa |
+| [Tarea 4 - Instalar Sass](./Tarea%204%20-%20Instalar%20Sass) | Instalar Sass por línea de comandos en una máquina virtual Ubuntu y una página de prueba con Sass |
 | [Tarea en clase - Selectores avanzados](./Tarea%20en%20clase%20-%20Selectores%20avanzados) | Dar estilo a una página solo con selectores avanzados, sin clases ni ids |
 
 Cada carpeta tiene su propio README con lo que hay dentro.

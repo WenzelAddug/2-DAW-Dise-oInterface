@@ -1,0 +1,132 @@
+/* Estilos de la prueba de Sass - Wenzel Addug */
+
+// Cargo los módulos de la carpeta componentes.
+// En clase usamos @import, pero en Dart Sass está obsoleto y da un aviso,
+// así que uso @use, que es la forma nueva.
+@use "componentes/variables" as *;
+@use "componentes/funciones" as *;
+@use "componentes/mixins" as *;
+@use "componentes/botones" as *;
+
+// Mensaje en la terminal para comprobar la función
+@debug "Ancho de la barra 4: #{wa-ancho-barra(4)}";
+
+body {
+    margin: 0;
+    background-color: $color-fondo;
+    color: $color-texto;
+
+    // Propiedades anidadas
+    font: {
+        family: $fuente;
+        size: $tamano-base;
+    }
+}
+
+.cabecera {
+    position: relative;
+    padding: 30px 20px;
+    text-align: center;
+    color: #ffffff;
+    background-color: $color-principal;
+
+    h1 {
+        margin: 0 0 10px;
+    }
+
+    .sello {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 12px;
+        border: 3px solid #ffffff;
+        font-weight: bold;
+        @include transformar(rotate(-12deg));
+
+        // @media anidado dentro del selector (SASS II)
+        @media (min-width: 800px) {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            margin-top: 0;
+        }
+    }
+}
+
+.menu {
+    @include caja-centrada($color-secundario);
+    gap: 20px;
+    padding: 12px;
+
+    a {
+        color: #ffffff;
+        text-decoration: none;
+
+        // Selector padre &
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.tarjeta {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    h2 {
+        margin-top: 0;
+        color: $color-principal;
+    }
+}
+
+// Tamaño de los títulos con el mixin y @media
+@include encabezados(1.8em);
+
+@media (min-width: 800px) {
+    @include encabezados(2.4em);
+}
+
+// @extend: .aviso-grave hereda todo lo de .aviso (como .error y .seriousError)
+.aviso {
+    padding: 10px;
+    border: 1px solid $color-peligro;
+    background-color: #fdd;
+}
+
+.aviso-grave {
+    @extend .aviso;
+    border-width: 3px;
+    font-weight: bold;
+}
+
+// Botones creados con el módulo de botones (@each y @if)
+@include botones;
+
+// Barras: @for + función propia
+.barra {
+    margin-bottom: 8px;
+    padding: 5px;
+    color: #ffffff;
+    background-color: $color-principal;
+}
+
+@for $i from 1 through 4 {
+    .barra-#{$i} {
+        width: wa-ancho-barra($i);
+    }
+}
+
+footer {
+    padding: 15px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #444141;
+}

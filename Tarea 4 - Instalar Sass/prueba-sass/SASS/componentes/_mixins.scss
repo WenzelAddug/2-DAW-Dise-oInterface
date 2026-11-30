@@ -1,0 +1,32 @@
+// Mixins generales
+
+// Mixin con parámetro, como caja-centrada de la presentación de clase
+@mixin caja-centrada($fondo) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $fondo;
+}
+
+// Prefijos de navegador (ejemplo transformar de SASS III)
+@mixin transformar($propiedad) {
+    -webkit-transform: $propiedad;
+    -ms-transform: $propiedad;
+    transform: $propiedad;
+}
+
+// Tamaño de los títulos según un tamaño base (ejemplo encabezados de SASS III)
+@mixin encabezados($tamano) {
+    h1 {
+        font-size: $tamano;
+    }
+    h2 {
+        font-size: $tamano - 0.6;
+    }
+}
+
+// Basado en el ejemplo de opacidad de alfonsomarin.com
+// (sin el filter de Internet Explorer, que ya no hace falta)
+@mixin opacidad($opacidad) {
+    opacity: $opacidad * 0.01;
+}
