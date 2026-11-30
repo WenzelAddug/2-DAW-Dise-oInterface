@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASS V: funciones · Apuntes de SASS</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body class="pagina-sass5">
+    <header class="cabecera">
+        <p class="subtitulo">Apuntes de SASS · SASS V</p>
+        <h1>Funciones</h1>
+    </header>
+
+    <nav class="menu">
+        <a class="link" href="index.html">Inicio</a>
+        <a class="link" href="variables.html">SASS I</a>
+        <a class="link" href="reglas.html">SASS II</a>
+        <a class="link" href="mixins.html">SASS III</a>
+        <a class="link" href="directivas.html">SASS IV</a>
+        <a class="link activo" href="funciones.html">SASS V</a>
+        <a class="link" href="recomendaciones.html">Recomendaciones</a>
+    </nav>
+
+    <main class="contenedor">
+        <p>Sass trae muchas funciones (de colores, de números, de cadenas, de listas, de mapas...) y además deja crear funciones nuevas con <code>@function</code>. En Dart Sass las funciones están en módulos: hay que cargar el módulo con <code>@use</code>, por ejemplo <code>@use "sass:color";</code>, y se llaman con el nombre del módulo delante: <code>color.adjust()</code>, <code>math.div()</code>... Los ejemplos están en <code>paginas/_sass5.scss</code>.</p>
+
+        <section class="apartado">
+            <h2>Funciones de color (HSL)</h2>
+            <p>Con <code>color.adjust()</code> cambio la luminosidad del color principal, y con un <code>@for</code> saco cinco tonos, del más oscuro al más claro. El valor de cada color lo escribe Sass en la página con la interpolación:</p>
+            <pre class="codigo"><code>@for $i from 1 through 5 {
+    // -20%, -10%, 0%, 10% y 20% de luminosidad
+    $color: color.adjust($color-principal, $lightness: ($i - 3) * 10%);
+
+    .tono-#{$i} {
+        background-color: $color;
+
+        // en los tonos claros el texto blanco no se lee bien
+        @if $i > 3 {
+            color: #000000;
+        }
+
+        // escribo el valor del color en la página con interpolación
+        &amp;::after {
+            content: "#{$color}";
+        }
+    }
+}
+
+.color-complementario {
+    background-color: color.complement($color-principal);
+    ...
+}
+
+.color-gris {
+    background-color: color.grayscale($color-principal);
+    ...
+}</code></pre>
+            <div class="resultado">
+                <div class="paleta">
+                    <div class="muestra-color tono-1"></div>
+                    <div class="muestra-color tono-2"></div>
+                    <div class="muestra-color tono-3"></div>
+                    <div class="muestra-color tono-4"></div>
+                    <div class="muestra-color tono-5"></div>
+                </div>
+                <div class="paleta">
+                    <div class="muestra-color color-complementario"></div>
+                    <div class="muestra-color color-gris"></div>
+                </div>
+            </div>
+            <p class="nota">Antes se usaban lighten() y darken(), pero en Dart Sass 1.108.2 están obsoletas. Además, si el color está en hexadecimal, color.adjust() lo devuelve con muchos decimales, por ejemplo rgb(31.4099821747%, 52.2852049911%, 74.8645276292%). Por eso he escrito los colores en HSL: así el resultado sale limpio, como hsl(210, 46%, 53%).</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Funciones de opacidad: el ejercicio 4 de la Tarea 3</h2>
+            <p>En la Tarea 3 hice tres div con el verde puro y distinta transparencia, escribiendo <code>rgba(0, 255, 0, 0.5)</code> a mano. Ahora el verde está en una variable y la función <code>rgba()</code> de Sass le añade la transparencia. Los tres div salen de un mapa con <code>@each</code>:</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">CSS DE LA TAREA 3 (ej4.html)</p>
+                    <pre class="codigo"><code>div {
+border: 1px solid red;
+margin-bottom: 10px;
+}
+#total { background-color: rgba(0, 255, 0, 0); }
+#media { background-color: rgba(0, 255, 0, 0.5); }
+#sin { background-color: rgba(0, 255, 0, 1); }</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">SCSS AHORA</p>
+                    <pre class="codigo"><code>$verde: #00FF00;
+$transparencias: (total: 0, media: 0.5, sin: 1);
+
+.canal-alfa {
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid red;
+}
+
+@each $nombre, $alfa in $transparencias {
+    .alfa-#{$nombre} {
+        background-color: rgba($verde, $alfa);
+    }
+}</code></pre>
+                </div>
+            </div>
+            <div class="resultado">
+                <div class="canal-alfa alfa-total">Primer div con transparencia total</div>
+                <div class="canal-alfa alfa-media">Segundo div con transparencia media</div>
+                <div class="canal-alfa alfa-sin">Tercer div sin transparencia</div>
+            </div>
+            <p>Una curiosidad: en el de alfa 1, Sass no escribe <code>rgba()</code> sino <code>lime</code>, que es el nombre de <code>#00FF00</code> en CSS.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Funciones de números: el ejercicio 1 de la Tarea 3</h2>
+            <p>En el ejercicio 1 de la Tarea 3 el texto era de 14px, el párrafo de 12px y la sangría de 3em. He hecho la función <code>wa-rem()</code> para pasar los px a rem. Como en Dart Sass dividir con <code>/</code> está obsoleto, uso <code>math.div()</code>:</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">SCSS (componentes/_funciones.scss)</p>
+                    <pre class="codigo"><code>@function wa-rem($px) {
+    @return math.div($px, $tamano-base) * 1rem;
+}</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">SCSS (paginas/_sass5.scss)</p>
+                    <pre class="codigo"><code>.demo-unidades {
+    font-size: wa-rem(14px);       // 0.875rem
+    text-indent: 3em;
+
+    p {
+        margin: 8px 0 0;
+        font-size: wa-rem(12px);   // 0.75rem
+    }
+}</code></pre>
+                </div>
+            </div>
+            <div class="resultado">
+                <div class="demo-unidades">
+                    Este es el texto del div, de 14px (0.875rem) y con una sangría de 3em.
+                    <p>Esto es el primer párrafo, de 12px (0.75rem).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="apartado">
+            <h2>Funciones de cadenas, listas, números y mapas</h2>
+            <p>Para probar más funciones he hecho esta tabla. La primera columna está escrita en el HTML, pero el resultado de la segunda lo calcula Sass al compilar y lo escribe con <code>content</code>:</p>
+            <pre class="codigo"><code>.calculo-mayusculas::after {
+    content: string.to-upper-case("sass");
+}
+
+.calculo-longitud::after {
+    content: "#{string.length("Wenzel")}";
+}
+
+.calculo-nth::after {
+    content: "#{list.nth(10px 20px 30px, 2)}";
+}
+...</code></pre>
+            <table>
+                <caption>El resultado de la segunda columna lo escribe Sass</caption>
+                <tr>
+                    <th>Función</th>
+                    <th>Resultado</th>
+                </tr>
+                <tr>
+                    <td><code>string.to-upper-case("sass")</code></td>
+                    <td class="calculo-mayusculas"></td>
+                </tr>
+                <tr>
+                    <td><code>string.length("Wenzel")</code></td>
+                    <td class="calculo-longitud"></td>
+                </tr>
+                <tr>
+                    <td><code>list.nth(10px 20px 30px, 2)</code></td>
+                    <td class="calculo-nth"></td>
+                </tr>
+                <tr>
+                    <td><code>math.round(4.6)</code></td>
+                    <td class="calculo-redondeo"></td>
+                </tr>
+                <tr>
+                    <td><code>math.percentage(math.div(1, 4))</code></td>
+                    <td class="calculo-porcentaje"></td>
+                </tr>
+                <tr>
+                    <td><code>wa-rem(24px)</code></td>
+                    <td class="calculo-rem"></td>
+                </tr>
+                <tr>
+                    <td><code>map.get($temas, sass5)</code></td>
+                    <td class="calculo-mapa"></td>
+                </tr>
+                <tr>
+                    <td><code>map.has-key($temas, sass6)</code></td>
+                    <td class="calculo-clave"></td>
+                </tr>
+            </table>
+            <p>Las palabras RESULTADO y NOTA de las cajas de este estudio también salen de <code>string.to-upper-case()</code> (están en <code>_base.scss</code>).</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Funciones propias con @function</h2>
+            <p>Las funciones propias se crean con <code>@function</code> y siempre terminan con <code>@return</code>. Como dicen los apuntes, les he puesto un prefijo con mis iniciales (<code>wa-</code>) para no confundirlas con las de Sass o las de CSS. Están en <code>componentes/_funciones.scss</code>:</p>
+            <pre class="codigo"><code>// Ancho de $n columnas (es la función grid-width de los apuntes)
+@function wa-columnas($n) {
+    @return $n * $ancho-columna + ($n - 1) * $separacion;
+}
+
+// Número variable de argumentos: suma todos los valores que recibe
+@function wa-suma($valores...) {
+    $total: 0;
+
+    @each $valor in $valores {
+        $total: $total + $valor;
+    }
+
+    @return $total;
+}</code></pre>
+            <p>Y así las uso en <code>paginas/_sass5.scss</code>, con un argumento normal, con un argumento con nombre y con varios argumentos:</p>
+            <pre class="codigo"><code>.columnas-5 {
+    width: wa-columnas(5);                // 240px
+    ...
+}
+
+.columnas-3 {
+    width: wa-columnas($n: 3);            // argumento con nombre: 140px
+    ...
+}
+
+.suma {
+    width: wa-suma(100px, 60px, 40px);    // número variable de argumentos: 200px
+    ...
+}</code></pre>
+            <div class="resultado">
+                <div class="barra-funcion columnas-5"></div>
+                <div class="barra-funcion columnas-3"></div>
+                <div class="barra-funcion suma"></div>
+            </div>
+            <p>El texto de encima de cada barra también lo escribe Sass con <code>content</code>, así que el número que se ve es el que ha calculado la función.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Una función que devuelve null</h2>
+            <p>En SASS I vimos que <code>null</code> es muy útil para el retorno de las funciones. <code>wa-sombra()</code> devuelve una sombra si le paso <code>true</code> y <code>null</code> si le paso <code>false</code>. Cuando una propiedad vale <code>null</code>, Sass no la escribe:</p>
+            <pre class="codigo"><code>@function wa-sombra($activa) {
+    @if $activa {
+        @return 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @return null;
+}
+
+.con-sombra {
+    box-shadow: wa-sombra(true);
+}
+
+// como la única propiedad es null, esta regla no aparece en el CSS
+.sin-sombra {
+    box-shadow: wa-sombra(false);
+}</code></pre>
+            <div class="resultado">
+                <div class="caja-sombra con-sombra">wa-sombra(true)</div>
+                <div class="caja-sombra sin-sombra">wa-sombra(false)</div>
+            </div>
+            <p>En <code>estilos.css</code> está <code>.con-sombra</code>, pero no <code>.sin-sombra</code>: como su única propiedad era <code>null</code>, Sass no escribe la regla.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wenzel Addug · 2º DAW · Diseño de Interfaces Web</p>
+    </footer>
+</body>
+</html>

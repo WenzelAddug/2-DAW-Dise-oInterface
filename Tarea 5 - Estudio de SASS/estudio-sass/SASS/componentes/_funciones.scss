@@ -1,0 +1,39 @@
+// ===========================================================
+// Funciones propias (SASS V)
+// ===========================================================
+// Llevan el prefijo wa- (mis iniciales), como recomiendan los apuntes,
+// para no confundirlas con las funciones de Sass o de CSS.
+
+@use "sass:math";
+@use "variables" as *;
+
+// Ancho de $n columnas (es la función grid-width de los apuntes)
+@function wa-columnas($n) {
+    @return $n * $ancho-columna + ($n - 1) * $separacion;
+}
+
+// Pasa de px a rem (para rehacer el ejercicio 1 de la Tarea 3).
+// En Dart Sass dividir con / está obsoleto, por eso uso math.div()
+@function wa-rem($px) {
+    @return math.div($px, $tamano-base) * 1rem;
+}
+
+// Número variable de argumentos: suma todos los valores que recibe
+@function wa-suma($valores...) {
+    $total: 0;
+
+    @each $valor in $valores {
+        $total: $total + $valor;
+    }
+
+    @return $total;
+}
+
+// Devuelve una sombra o null. Si devuelve null, Sass no escribe la propiedad
+@function wa-sombra($activa) {
+    @if $activa {
+        @return 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @return null;
+}

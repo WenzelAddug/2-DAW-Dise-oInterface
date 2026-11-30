@@ -1,0 +1,168 @@
+// ===========================================================
+// Estilos generales de todas las páginas
+// ===========================================================
+// body y .contenedor vienen del ejemplo-sass de clase, retocados.
+
+@use "sass:string";
+@use "variables" as *;
+@use "mixins" as *;
+
+body {
+    margin: 0;
+    background-color: $color-fondo;
+    color: $color-texto;
+    line-height: 1.6;
+
+    // propiedades anidadas (SASS I)
+    font: {
+        family: $fuente-texto;
+        size: $tamano-base;
+    }
+}
+
+a {
+    color: $color-principal;
+}
+
+code {
+    padding: 1px 5px;
+    font-family: $fuente-codigo;
+    font-size: 0.9em;
+    // Fira Code junta caracteres como == o #{ en un solo símbolo; así se ven separados
+    font-variant-ligatures: none;
+    background-color: $color-suave;
+    border-radius: 4px;
+}
+
+// --- Cabecera (cada página le cambia el color con el mapa $temas) ---
+.cabecera {
+    padding: 30px $espacio;
+    text-align: center;
+    color: #ffffff;
+    background-color: $color-principal;
+
+    h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        line-height: 1.2;
+    }
+
+    .subtitulo {
+        margin: 0 0 6px;
+        @include opacidad(90);
+    }
+}
+
+// --- La caja principal del ejemplo de clase ---
+.contenedor {
+    max-width: $ancho-maximo;
+    margin: $espacio 10px;
+    padding: $espacio;
+    background: #ffffff;
+    border-radius: $radio;
+    // en el ejemplo ponía "Opx" (con la letra O) y el navegador no hacía la sombra
+    box-shadow: 0px 0px 50px rgba(82, 82, 82, 0.1);
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        margin: $size * 2 auto;    // como el margin: $size * 2 del ejemplo
+        padding: 30px;
+    }
+}
+
+// --- Cada apartado de una página ---
+.apartado {
+    margin-bottom: 40px;
+
+    // solo el título del apartado, no los h2 que hay dentro de los ejemplos
+    > h2 {
+        margin: 0 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 3px solid $color-suave;
+    }
+}
+
+// --- Bloques de código (en el ejemplo de clase eran párrafos .codigo) ---
+.codigo {
+    overflow-x: auto;
+    margin: 6px 0 15px;
+    padding: 15px;
+    color: hsl(220, 20%, 90%);
+    background-color: $color-codigo;
+    border-radius: $radio;
+    line-height: 1.5;
+
+    font: {
+        family: $fuente-codigo;
+        size: 0.85rem;
+    }
+
+    code {
+        padding: 0;
+        font-size: 1em;
+        background: none;
+    }
+}
+
+// La salida de la terminal es igual que el código pero en verde (@extend)
+.terminal {
+    @extend .codigo;
+    color: hsl(120, 60%, 75%);
+    background-color: #111111;
+}
+
+.titulo-codigo {
+    margin: 15px 0 0;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: hsl(0, 0%, 45%);
+}
+
+// --- Caja donde se ve el resultado de cada ejemplo ---
+.resultado {
+    display: flow-root;      // así las cajas flotantes no se salen
+    position: relative;
+    margin: 6px 0 15px;
+    padding: 30px 15px 15px;
+    border: 2px dashed $color-suave;
+    border-radius: $radio;
+
+    // la palabra RESULTADO sale de una función de cadenas (SASS V)
+    &::before {
+        content: string.to-upper-case("resultado");
+        position: absolute;
+        top: 6px;
+        left: 12px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: hsl(0, 0%, 45%);
+    }
+}
+
+// --- SCSS a un lado y CSS al otro (en el móvil, uno debajo del otro) ---
+.dos-columnas {
+    display: grid;
+    gap: 0 $espacio;
+
+    > * {
+        min-width: 0;
+    }
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+// --- Notas (en el ejemplo de clase ya había una clase .nota) ---
+.nota {
+    padding: 12px 15px;
+    background-color: $color-suave;
+    border-left: 5px solid $color-secundario;
+    border-radius: 0 $radio $radio 0;
+
+    &::before {
+        content: string.to-upper-case("nota: ");
+        font-weight: bold;
+    }
+}

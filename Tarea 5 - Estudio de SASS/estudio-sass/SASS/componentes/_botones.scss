@@ -1,0 +1,59 @@
+// ===========================================================
+// Módulo de botones (recomendaciones de alfonsomarin.com)
+// ===========================================================
+// - Está en su propio parcial.
+// - No genera CSS por sí solo: solo tiene variables y mixins.
+// - El mixin principal va al principio y crea el juego de botones normal.
+// - Todas las variables llevan !default para poder cambiarlas desde fuera.
+
+@use "sass:list";
+@use "sass:color";
+
+$boton-colores: (
+    rojo: hsl(4, 70%, 46%),
+    verde: hsl(145, 63%, 30%),
+    amarillo: hsl(45, 100%, 51%)
+) !default;
+
+// padding vertical, padding horizontal y tamaño de letra
+$boton-tamanos: (
+    pequeno: 6px 12px 0.85rem,
+    mediano: 10px 18px 1rem,
+    grande: 14px 26px 1.2rem
+) !default;
+
+$boton-radio: 6px !default;
+
+// Mixin principal: un botón por cada color y cada tamaño (3 x 3 = 9 botones)
+@mixin crear-botones {
+    @each $nombre, $color in $boton-colores {
+        @each $tamano, $medidas in $boton-tamanos {
+            .boton-#{$nombre}-#{$tamano} {
+                @include boton($nombre, $color, $medidas);
+            }
+        }
+    }
+}
+
+// Estilos de un solo botón
+@mixin boton($nombre, $color, $medidas) {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: list.nth($medidas, 1) list.nth($medidas, 2);
+    font-size: list.nth($medidas, 3);
+    font-weight: bold;
+    text-decoration: none;
+    background-color: $color;
+    border-radius: $boton-radio;
+
+    // en el amarillo el texto blanco casi no se lee
+    @if $nombre == amarillo {
+        color: #222222;
+    } @else {
+        color: #ffffff;
+    }
+
+    &:hover {
+        background-color: color.adjust($color, $lightness: -8%);
+    }
+}

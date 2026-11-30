@@ -1,0 +1,21 @@
+// ===========================================================
+// Fuentes con @font-face y @each (ejemplo de alfonsomarin.com)
+// ===========================================================
+// Los archivos están en la carpeta fuentes: Nunito y Fira Code,
+// descargadas de Fontsource (licencia OFL).
+// En el artículo se usaban .eot, .woff y .ttf; yo uso solo .woff2,
+// que es el formato que entienden todos los navegadores de ahora.
+
+// Asignación múltiple (SASS IV): en cada vuelta saco el nombre,
+// el archivo y el grosor de la fuente
+@each $fuente, $archivo, $grosor in
+    (nunito, nunito, normal),
+    (nunito, nunito-bold, bold),
+    (fira-code, fira-code, normal) {
+    @font-face {
+        font-family: $fuente;
+        font-style: normal;
+        font-weight: $grosor;
+        src: url("../fuentes/#{$archivo}.woff2") format("woff2");
+    }
+}

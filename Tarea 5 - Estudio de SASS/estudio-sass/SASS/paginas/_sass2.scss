@@ -1,0 +1,58 @@
+// ===========================================================
+// Ejemplos de SASS II (reglas.html)
+// ===========================================================
+
+@use "sass:map";
+@use "../componentes/variables" as *;
+@use "../componentes/funciones" as *;
+
+// --- @media anidado y con variables ---
+.caja-media {
+    padding: $espacio;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    background-color: hsl(4, 70%, 46%);
+    border-radius: $radio;
+
+    &::after {
+        content: "Pantalla pequeña (menos de #{$ancho-tablet})";
+    }
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        background-color: hsl(30, 85%, 38%);
+
+        &::after {
+            content: "Tablet (#{$ancho-tablet} o más)";
+        }
+    }
+
+    @media #{$media} and (min-width: $ancho-escritorio) {
+        background-color: $color-secundario;
+
+        &::after {
+            content: "Escritorio (#{$ancho-escritorio} o más)";
+        }
+    }
+}
+
+// --- @extend (el ejemplo de .error y .seriousError de los apuntes) ---
+// En los apuntes pone "border: 1px #f00;", pero sin "solid" el borde no se ve
+.error {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border: 1px solid #f00;
+    background-color: #fdd;
+    border-radius: $radio;
+}
+
+.error-grave {
+    @extend .error;
+    border-width: 3px;
+    font-weight: bold;
+}
+
+// --- @debug: los mensajes salen en la terminal al compilar ---
+@debug 10em + 12em;                                // el ejemplo de los apuntes
+@debug "wa-columnas(5) = #{wa-columnas(5)}";
+@debug "Páginas del estudio: #{map.keys($temas)}";

@@ -1,0 +1,110 @@
+// ===========================================================
+// Ejemplos de la página de inicio (index.html)
+// ===========================================================
+
+@use "../componentes/variables" as *;
+@use "../componentes/mixins" as *;
+
+// --- Esquema de cómo funciona Sass: .scss -> Sass -> .css ---
+.esquema {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .paso {
+        @include caja-centrada($color-suave);   // el mixin de la presentación
+        flex: 1;
+        flex-direction: column;
+        min-height: 100px;
+        padding: 10px;
+        text-align: center;
+        border-radius: $radio;
+    }
+
+    // en el móvil la flecha apunta hacia abajo
+    .flecha {
+        align-self: center;
+        font-size: 1.6rem;
+        color: $color-principal;
+        @include transformar(rotate(90deg));
+
+        @media #{$media} and (min-width: $ancho-tablet) {
+            @include transformar(none);
+        }
+    }
+}
+
+// --- Ventajas y desventajas ---
+.ventajas {
+    display: grid;
+    gap: $espacio;
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.caja-lista {
+    padding: 5px $espacio;
+    background-color: $color-fondo;
+    border-top: 5px solid $color-secundario;
+    border-radius: $radio;
+
+    &.contras {
+        border-top-color: hsl(4, 70%, 46%);
+    }
+
+    ul {
+        padding-left: $espacio;
+    }
+}
+
+// --- Índice: una tarjeta por cada página ---
+.indice {
+    display: grid;
+    gap: 15px;
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.tarjeta {
+    display: block;
+    padding: 15px;
+    color: $color-texto;
+    text-decoration: none;
+    border-top: 6px solid $color-principal;
+    border-radius: $radio;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s;
+
+    &:hover {
+        @include transformar(translateY(-4px));
+    }
+
+    h3 {
+        margin: 0 0 5px;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+}
+
+// el color de cada tarjeta sale del mapa $temas (@each con un mapa)
+@each $pagina, $color in $temas {
+    .tarjeta-#{$pagina} {
+        border-top-color: $color;
+
+        h3 {
+            color: $color;
+        }
+    }
+}

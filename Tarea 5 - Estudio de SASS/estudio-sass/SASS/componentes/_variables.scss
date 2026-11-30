@@ -1,0 +1,48 @@
+// ===========================================================
+// Variables del proyecto
+// ===========================================================
+// Todas llevan !default (recomendación de alfonsomarin.com):
+// así se pueden cambiar desde fuera sin tocar este archivo.
+
+// --- Colores (en HSL, como $bg-color y $map del ejemploI de clase) ---
+$color-principal: hsl(210, 46%, 43%) !default;   // el #3B6CA1 de la presentación
+$color-secundario: hsl(160, 45%, 33%) !default;  // el #2E7A61 de la presentación
+$color-suave: hsl(150, 52%, 92%) !default;       // el #DFF5EA del mixin caja-centrada
+$color-fondo: hsl(0, 0%, 94%) !default;          // el fondo de sass-basico0
+$color-texto: hsl(0, 0%, 20%) !default;          // #333333
+$color-codigo: hsl(220, 15%, 18%) !default;
+$color-pie: #444141 !default;                    // el pie de página del ejemploI
+
+// --- Fuentes (son listas separadas por comas) ---
+$fuente-texto: nunito, Arial, sans-serif !default;
+$fuente-codigo: fira-code, Consolas, monospace !default;
+$tamano-base: 16px !default;
+
+// --- Medidas ---
+$size: 1em !default;          // la variable del ejemplo de clase
+$ancho-maximo: 960px !default;
+$radio: 10px !default;
+$espacio: 20px !default;
+
+// Para las @media (los mismos cortes que el ejemplo de encabezados)
+$media: screen !default;
+$ancho-tablet: 800px !default;
+$ancho-escritorio: 1200px !default;
+
+// Para la función wa-columnas() (la grid-width de SASS V)
+$ancho-columna: 40px !default;
+$separacion: 10px !default;
+
+// --- Booleano para los @if ---
+$redondeado: true !default;
+
+// --- Mapa con el color de cada página del estudio (se recorre con @each) ---
+$temas: (
+    inicio: $color-principal,
+    sass1: $color-secundario,
+    sass2: hsl(325, 71%, 27%),     // el primary del $map del ejemploI
+    sass3: hsl(65, 51%, 30%),      // parecido al #8b9330 de sass-basico0
+    sass4: hsl(20, 70%, 40%),
+    sass5: hsl(190, 60%, 30%),
+    recomendaciones: hsl(265, 40%, 42%)
+) !default;

@@ -1,0 +1,63 @@
+/* Apuntes de SASS - Estudio de SASS de Wenzel Addug (2º DAW, Diseño de Interfaces Web) */
+
+// Es el proyecto "ejemplo-sass" de clase retocado: ahora tiene una página
+// para cada parte de la teoría (SASS I a SASS V) y otra para las
+// recomendaciones de alfonsomarin.com, cada una con sus ejemplos.
+//
+// En clase cargábamos los parciales con @import, pero Dart Sass 1.108.2
+// avisa de que @import está obsoleto, así que uso @use.
+//
+// Este comentario con // no sale en el CSS; el de arriba con /* */ sí.
+
+@use "sass:color";
+
+// Módulos: solo tienen variables, funciones y mixins (no generan CSS)
+@use "componentes/variables" as *;
+
+// Cambio el redondeo de los botones sin tocar el módulo (gracias a !default)
+@use "componentes/botones" as * with (
+    $boton-radio: 20px
+);
+
+// Partes comunes de todas las páginas
+@use "componentes/fuentes";
+@use "componentes/base";
+@use "componentes/menu";
+@use "componentes/tablas";
+@use "componentes/piepagina";
+
+// Ejemplos de cada página
+@use "paginas/inicio";
+@use "paginas/sass1";
+@use "paginas/sass2";
+@use "paginas/sass3";
+@use "paginas/sass4";
+@use "paginas/sass5";
+@use "paginas/recomendaciones";
+
+// Un color para cada página: @each recorre el mapa $temas y crea
+// .pagina-inicio, .pagina-sass1, .pagina-sass2...
+@each $pagina, $color in $temas {
+    .pagina-#{$pagina} {
+        .cabecera {
+            background-color: $color;
+        }
+
+        .menu .activo {
+            color: $color;
+            border-bottom-color: $color;
+        }
+
+        .apartado > h2 {
+            color: $color;
+            border-bottom-color: color.adjust($color, $lightness: 45%);
+        }
+
+        .resultado {
+            border-color: color.adjust($color, $lightness: 40%);
+        }
+    }
+}
+
+// Los 9 botones del módulo de botones (página de recomendaciones)
+@include crear-botones;

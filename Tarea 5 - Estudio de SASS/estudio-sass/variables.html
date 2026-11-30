@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASS I: sintaxis, tipos de datos y variables · Apuntes de SASS</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body class="pagina-sass1">
+    <header class="cabecera">
+        <p class="subtitulo">Apuntes de SASS · SASS I</p>
+        <h1>Sintaxis, tipos de datos y variables</h1>
+    </header>
+
+    <nav class="menu">
+        <a class="link" href="index.html">Inicio</a>
+        <a class="link activo" href="variables.html">SASS I</a>
+        <a class="link" href="reglas.html">SASS II</a>
+        <a class="link" href="mixins.html">SASS III</a>
+        <a class="link" href="directivas.html">SASS IV</a>
+        <a class="link" href="funciones.html">SASS V</a>
+        <a class="link" href="recomendaciones.html">Recomendaciones</a>
+    </nav>
+
+    <main class="contenedor">
+        <section class="apartado">
+            <h2>Comentarios</h2>
+            <p>Los archivos de Sass tienen la extensión <code>.scss</code>. Se pueden poner los comentarios de CSS, <code>/* */</code>, y también comentarios de una línea con <code>//</code>. La diferencia es que los de <code>/* */</code> se copian en el CSS y los de <code>//</code> no.</p>
+            <p class="titulo-codigo">SCSS (SASS/estilos.scss)</p>
+            <pre class="codigo"><code>/* Apuntes de SASS - Estudio de SASS de Wenzel Addug (2º DAW, Diseño de Interfaces Web) */
+
+// Es el proyecto "ejemplo-sass" de clase retocado: ahora tiene una página
+...
+// Este comentario con // no sale en el CSS; el de arriba con /* */ sí.</code></pre>
+            <p class="titulo-codigo">CSS GENERADO (CSS/estilos.css)</p>
+            <pre class="codigo"><code>@charset "UTF-8";
+/* Apuntes de SASS - Estudio de SASS de Wenzel Addug (2º DAW, Diseño de Interfaces Web) */
+@font-face {
+  font-family: nunito;
+  ...</code></pre>
+            <p class="nota">Como en el CSS hay letras como la º o la ñ, Sass añade @charset "UTF-8"; al principio.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Reglas anidadas</h2>
+            <p>Con Sass puedo escribir unos selectores dentro de otros, igual que en el HTML, y así no repito el selector de fuera. El menú de arriba es el parcial <code>_nestings</code> del proyecto <code>ejemploI-sass</code> de clase, que ahora se llama <code>_menu.scss</code>:</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">SCSS (componentes/_menu.scss)</p>
+                    <pre class="codigo"><code>.menu {
+    margin: 0;
+    padding: 8px 10px;
+    ...
+
+    .link {
+        display: inline-block;
+        margin: 2px 4px;
+        ...
+    }
+}</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">CSS GENERADO</p>
+                    <pre class="codigo"><code>.menu {
+  margin: 0;
+  padding: 8px 10px;
+  ...
+}
+.menu .link {
+  display: inline-block;
+  margin: 2px 4px;
+  ...
+}</code></pre>
+                </div>
+            </div>
+            <p>El resultado es el menú de esta misma página.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Selector padre &amp;</h2>
+            <p>El carácter <code>&amp;</code> hace referencia al selector de fuera. Sirve para el <code>:hover</code> o para cambiar un elemento cuando otro elemento que lo contiene (por ejemplo, el body) tiene una clase.</p>
+            <p class="titulo-codigo">SCSS (paginas/_sass1.scss)</p>
+            <pre class="codigo"><code>.tarjeta-padre {
+    ...
+
+    // cuando paso el ratón por encima
+    &amp;:hover {
+        background-color: $color-suave;
+    }
+
+    // cuando un elemento de fuera tiene la clase modo-oscuro
+    .modo-oscuro &amp; {
+        color: #ffffff;
+        background-color: $color-codigo;
+    }
+}</code></pre>
+            <div class="resultado">
+                <span class="tarjeta-padre">Pasa el ratón por aquí</span>
+                <span class="modo-oscuro"><span class="tarjeta-padre">Estoy dentro de .modo-oscuro</span></span>
+            </div>
+            <p>En el CSS, <code>.modo-oscuro &amp;</code> se convierte en <code>.modo-oscuro .tarjeta-padre</code>.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Propiedades anidadas</h2>
+            <p>Muchas propiedades empiezan igual, como <code>font-family</code>, <code>font-size</code> y <code>font-weight</code>. Sass deja escribir esa primera parte una sola vez:</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">SCSS</p>
+                    <pre class="codigo"><code>.texto-anidado {
+    font: {
+        family: $fuente-codigo;
+        size: 18px;
+        weight: bold;
+    }
+
+    text: {
+        align: center;
+        transform: uppercase;
+        decoration: underline;
+    }
+}</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">CSS GENERADO</p>
+                    <pre class="codigo"><code>.texto-anidado {
+  font-family: fira-code, Consolas, monospace;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: underline;
+}</code></pre>
+                </div>
+            </div>
+            <div class="resultado">
+                <p class="texto-anidado">Este texto usa propiedades anidadas</p>
+            </div>
+            <p class="nota">En los apuntes sale text-overflow: hidden, pero hidden no es un valor de text-overflow (sus valores son clip y ellipsis), así que he probado con text-decoration.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Tipos de datos</h2>
+            <p>Sass trabaja con varios tipos de datos. Los números, los strings, los colores y las listas vienen de CSS; los mapas, los booleanos y null son de Sass.</p>
+            <table>
+                <caption>Tipos de datos con ejemplos de este proyecto</caption>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Ejemplo</th>
+                    <th>Dónde está</th>
+                </tr>
+                <tr>
+                    <td>Número</td>
+                    <td><code>$tamano-base: 16px;</code> (con unidad o sin ella)</td>
+                    <td>_variables.scss</td>
+                </tr>
+                <tr>
+                    <td>String</td>
+                    <td><code>content: "primario: ";</code> (con comillas o sin ellas)</td>
+                    <td>_sass1.scss</td>
+                </tr>
+                <tr>
+                    <td>Color</td>
+                    <td><code>$color-principal: hsl(210, 46%, 43%);</code></td>
+                    <td>_variables.scss</td>
+                </tr>
+                <tr>
+                    <td>Lista</td>
+                    <td><code>nunito, Arial, sans-serif</code> (con comas) o <code>6px 12px 0.85rem</code> (con espacios)</td>
+                    <td>_variables.scss y _botones.scss</td>
+                </tr>
+                <tr>
+                    <td>Mapa</td>
+                    <td><code>$temas: (inicio: ..., sass1: ...);</code></td>
+                    <td>_variables.scss</td>
+                </tr>
+                <tr>
+                    <td>Booleano</td>
+                    <td><code>$redondeado: true;</code></td>
+                    <td>_variables.scss</td>
+                </tr>
+                <tr>
+                    <td>Null</td>
+                    <td><code>$color-compartido: null;</code> o lo que devuelve <code>wa-sombra(false)</code></td>
+                    <td>_sass1.scss y _funciones.scss</td>
+                </tr>
+            </table>
+            <p>Para comprobarlo he usado <code>@debug</code> con la función <code>meta.type-of()</code>. Al compilar, en la terminal sale esto:</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">SCSS</p>
+                    <pre class="codigo"><code>@debug meta.type-of($tamano-base);       // number
+@debug meta.type-of("Nunito");           // string
+@debug meta.type-of($color-principal);   // color
+@debug meta.type-of($fuente-texto);      // list
+@debug meta.type-of($temas);             // map
+@debug meta.type-of($redondeado);        // bool
+@debug meta.type-of(null);               // null</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">TERMINAL</p>
+                    <pre class="terminal"><code>SASS/paginas/_sass1.scss:46 DEBUG: number
+SASS/paginas/_sass1.scss:47 DEBUG: string
+SASS/paginas/_sass1.scss:48 DEBUG: color
+SASS/paginas/_sass1.scss:49 DEBUG: list
+SASS/paginas/_sass1.scss:50 DEBUG: map
+SASS/paginas/_sass1.scss:51 DEBUG: bool
+SASS/paginas/_sass1.scss:52 DEBUG: null</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="apartado">
+            <h2>Colores: el ejercicio 3 de la Tarea 3</h2>
+            <p>En la Tarea 3 pinté cuatro párrafos con el mismo color escrito de cuatro formas: con palabra clave, en decimal, en porcentajes y en hexadecimal. Lo hice con cuatro reglas, una para cada id. Con Sass guardo los cuatro formatos en un mapa y las reglas las crea un <code>@each</code>:</p>
+            <pre class="codigo"><code>$fucsias: (
+    clave: fuchsia,
+    decimal: rgb(255, 0, 255),
+    porcentaje: rgb(100%, 0%, 100%),
+    hexadecimal: #FF00FF
+);
+
+@each $formato, $color in $fucsias {
+    .fucsia-#{$formato} {
+        color: $color;
+    }
+}
+
+// para Sass los cuatro son el mismo color
+@debug fuchsia == #FF00FF;   // true</code></pre>
+            <div class="resultado">
+                <p class="fucsia-clave">Esto es un p con color con palabra clave</p>
+                <p class="fucsia-decimal">Esto es un p con color en decimal</p>
+                <p class="fucsia-porcentaje">Esto es un p con color en porcentajes</p>
+                <p class="fucsia-hexadecimal">Esto es un p con color en hexadecimal</p>
+            </div>
+            <p>Al compilar, Sass deja <code>fuchsia</code> y <code>#FF00FF</code> como están, pero <code>rgb(100%, 0%, 100%)</code> lo escribe como <code>rgb(255, 0, 255)</code>. El <code>@debug</code> da <code>true</code>, porque para Sass es el mismo color.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Variables y alcance (!global)</h2>
+            <p>Las variables se declaran con <code>$nombre: valor;</code>. Si creo una variable dentro de una regla, solo existe en esa regla. Con <code>!global</code> la puedo usar también fuera.</p>
+            <pre class="codigo"><code>$color-compartido: null;
+
+.demo-alcance {
+    h3 {
+        $color-local: hsl(4, 70%, 46%);               // solo existe dentro de h3
+        $color-compartido: $color-secundario !global;
+        color: $color-local;
+        border-bottom: 3px solid $color-compartido;
+    }
+
+    p {
+        // si aquí uso $color-local, Sass da el error "Undefined variable"
+        color: $color-compartido;
+    }
+}</code></pre>
+            <div class="resultado demo-alcance">
+                <h3>El texto usa $color-local y el borde $color-compartido</h3>
+                <p>Este párrafo usa $color-compartido, que se creó dentro del h3 con !global.</p>
+            </div>
+            <p>Lo he probado: si en el <code>p</code> pongo <code>$color-local</code>, Sass no compila y sale este error:</p>
+            <pre class="terminal"><code>Error: Undefined variable.
+   ╷
+87 │         color: $color-local;
+   │                ^^^^^^^^^^^^
+   ╵
+  SASS/paginas/_sass1.scss 87:16  @use
+  SASS/estilos.scss 31:1          root stylesheet</code></pre>
+            <p class="nota">Al principio no había declarado $color-compartido fuera, y Dart Sass daba un aviso: en la versión 2.0, !global ya no podrá crear variables nuevas. Por eso la declaro antes con null.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>Mapas con map.get()</h2>
+            <p>Es el ejemplo del proyecto <code>ejemploI-sass</code> de clase. Antes se usaba <code>map-get()</code>, pero Dart Sass avisa de que las funciones globales están obsoletas, así que cargo el módulo con <code>@use "sass:map";</code> y uso <code>map.get()</code>:</p>
+            <pre class="codigo"><code>$map: (
+    primary: hsl(325, 71%, 27%),
+    secondary: hsl(44, 64%, 57%),
+    contrast: hsl(320, 64%, 57%)
+);
+
+$map2: (
+    clave: "primario",
+    clave2: "secundario"
+);
+
+.element {
+    color: map.get($map, primary);
+
+    &amp;::before {
+        content: map.get($map2, clave) + ": ";
+    }
+}
+
+.element2 {
+    padding: 5px 10px;
+    background-color: map.get($map, secondary);
+
+    &amp;::after {
+        content: " (" + map.get($map2, clave2) + ")";
+    }
+}</code></pre>
+            <div class="resultado">
+                <p class="element">color que quiero</p>
+                <p class="element2">este es el color que quiero</p>
+            </div>
+            <p>Los textos "primario: " y " (secundario)" no están en el HTML: los pone Sass con <code>content</code>, sacándolos del mapa.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wenzel Addug · 2º DAW · Diseño de Interfaces Web</p>
+    </footer>
+</body>
+</html>

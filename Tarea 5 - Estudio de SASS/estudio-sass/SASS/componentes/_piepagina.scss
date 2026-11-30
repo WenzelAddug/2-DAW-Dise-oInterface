@@ -1,0 +1,19 @@
+// ===========================================================
+// Pie de página
+// ===========================================================
+// Es el parcial _piepagina del ejemploI de clase. La letra era de 3rem
+// y en el móvil no cabía, así que la he bajado a 1rem.
+
+@use "variables" as *;
+
+footer {
+    padding: $espacio;
+    background-color: $color-pie;
+
+    p {
+        margin: 0;
+        color: azure;
+        font-size: 1rem;
+        text-align: center;
+    }
+}

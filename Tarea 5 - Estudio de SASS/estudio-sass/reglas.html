@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASS II: reglas @ · Apuntes de SASS</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body class="pagina-sass2">
+    <header class="cabecera">
+        <p class="subtitulo">Apuntes de SASS · SASS II</p>
+        <h1>Reglas @</h1>
+    </header>
+
+    <nav class="menu">
+        <a class="link" href="index.html">Inicio</a>
+        <a class="link" href="variables.html">SASS I</a>
+        <a class="link activo" href="reglas.html">SASS II</a>
+        <a class="link" href="mixins.html">SASS III</a>
+        <a class="link" href="directivas.html">SASS IV</a>
+        <a class="link" href="funciones.html">SASS V</a>
+        <a class="link" href="recomendaciones.html">Recomendaciones</a>
+    </nav>
+
+    <main class="contenedor">
+        <p>Sass entiende todas las reglas @ de CSS y además tiene algunas propias. En los apuntes vimos <code>@import</code>, <code>@media</code>, <code>@extend</code> y <code>@debug</code>.</p>
+
+        <section class="apartado">
+            <h2>@import y los parciales (ahora @use)</h2>
+            <p>Los archivos que empiezan por guion bajo, como <code>_variables.scss</code>, son <strong>parciales</strong>: Sass no crea un CSS para ellos, solo sirven para cargarlos desde otro archivo. Así puedo separar los estilos en varios archivos y al compilar se juntan en un solo <code>estilos.css</code>.</p>
+            <p>En clase los cargábamos con <code>@import</code>, pero con Dart Sass 1.108.2 sale este aviso (lo he probado cargando <code>_menu.scss</code> con <code>@import</code> en vez de <code>@use</code>):</p>
+            <pre class="terminal"><code>DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+37 │ @import "componentes/menu";
+   │         ^^^^^^^^^^^^^^^^^^
+   ╵
+    SASS/estilos.scss 37:9  root stylesheet</code></pre>
+            <p>Por eso uso <code>@use</code>. Funciona casi igual, pero con dos diferencias: cada archivo tiene que cargar lo que necesita (por ejemplo, <code>_menu.scss</code> carga las variables), y si pongo <code>as *</code> las variables, mixins y funciones se usan sin prefijo. Además, los <code>@use</code> tienen que ir al principio del archivo: si pongo un <code>@import</code> antes de algún <code>@use</code>, Sass da el error "@use rules must be written before any other rules".</p>
+            <p>Así empieza <code>estilos.scss</code>:</p>
+            <pre class="codigo"><code>@use "sass:color";
+
+// Módulos: solo tienen variables, funciones y mixins (no generan CSS)
+@use "componentes/variables" as *;
+
+// Cambio el redondeo de los botones sin tocar el módulo (gracias a !default)
+@use "componentes/botones" as * with (
+    $boton-radio: 20px
+);
+
+// Partes comunes de todas las páginas
+@use "componentes/fuentes";
+@use "componentes/base";
+@use "componentes/menu";
+@use "componentes/tablas";
+@use "componentes/piepagina";
+
+// Ejemplos de cada página
+@use "paginas/inicio";
+@use "paginas/sass1";
+...</code></pre>
+            <p>Igual que con <code>@import</code>, no hace falta poner el guion bajo ni la extensión: <code>@use "componentes/menu"</code> carga <code>componentes/_menu.scss</code>. El <code>"sass:color"</code> de la primera línea es un módulo que ya viene con Sass (lo explico en SASS V).</p>
+        </section>
+
+        <section class="apartado">
+            <h2>@media anidado y con variables</h2>
+            <p>Las reglas <code>@media</code> se pueden escribir dentro del selector, y pueden llevar variables de Sass con la interpolación <code>#{}</code>. Esta caja cambia de color y de texto según el ancho de la ventana (prueba a hacer la ventana más estrecha):</p>
+            <pre class="codigo"><code>.caja-media {
+    padding: $espacio;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    background-color: hsl(4, 70%, 46%);
+    border-radius: $radio;
+
+    &amp;::after {
+        content: "Pantalla pequeña (menos de #{$ancho-tablet})";
+    }
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        background-color: hsl(30, 85%, 38%);
+
+        &amp;::after {
+            content: "Tablet (#{$ancho-tablet} o más)";
+        }
+    }
+
+    @media #{$media} and (min-width: $ancho-escritorio) {
+        background-color: $color-secundario;
+
+        &amp;::after {
+            content: "Escritorio (#{$ancho-escritorio} o más)";
+        }
+    }
+}</code></pre>
+            <div class="resultado">
+                <div class="caja-media"></div>
+            </div>
+            <p>Al compilar, Sass saca cada <code>@media</code> fuera de la regla y pone el selector dentro:</p>
+            <p class="titulo-codigo">CSS GENERADO</p>
+            <pre class="codigo"><code>@media screen and (min-width: 800px) {
+  .caja-media {
+    background-color: hsl(30, 85%, 38%);
+  }
+  .caja-media::after {
+    content: "Tablet (800px o más)";
+  }
+}</code></pre>
+        </section>
+
+        <section class="apartado">
+            <h2>@extend</h2>
+            <p>Con <code>@extend</code> una clase hereda todos los estilos de otra. Es el ejemplo de los apuntes: un error normal y otro más grave. Así en el HTML solo pongo <code>class="error-grave"</code>, y no hace falta acordarse de poner también la clase <code>error</code>.</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">SCSS (paginas/_sass2.scss)</p>
+                    <pre class="codigo"><code>.error {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border: 1px solid #f00;
+    background-color: #fdd;
+    border-radius: $radio;
+}
+
+.error-grave {
+    @extend .error;
+    border-width: 3px;
+    font-weight: bold;
+}</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">CSS GENERADO</p>
+                    <pre class="codigo"><code>.error, .error-grave {
+  margin-bottom: 10px;
+  padding: 10px 15px;
+  border: 1px solid #f00;
+  background-color: #fdd;
+  border-radius: 10px;
+}
+
+.error-grave {
+  border-width: 3px;
+  font-weight: bold;
+}</code></pre>
+                </div>
+            </div>
+            <div class="resultado">
+                <div class="error">Esto es un error normal</div>
+                <div class="error-grave">¡Acabas de ser hackeado!</div>
+            </div>
+            <p class="nota">En los apuntes pone border: 1px #f00; sin solid. Sin el estilo del borde, el navegador no lo dibuja, así que lo he añadido.</p>
+            <p>En el proyecto también uso <code>@extend</code> en <code>_base.scss</code>: <code>.terminal</code> (los bloques negros con la salida de la terminal) hereda todo de <code>.codigo</code> y solo cambia los colores.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>@debug</h2>
+            <p><code>@debug</code> escribe un valor en la terminal al compilar. Sirve para comprobar un cálculo sin tener que buscarlo en el CSS.</p>
+            <div class="dos-columnas">
+                <div>
+                    <p class="titulo-codigo">SCSS (paginas/_sass2.scss)</p>
+                    <pre class="codigo"><code>@debug 10em + 12em;                                // el ejemplo de los apuntes
+@debug "wa-columnas(5) = #{wa-columnas(5)}";
+@debug "Páginas del estudio: #{map.keys($temas)}";</code></pre>
+                </div>
+                <div>
+                    <p class="titulo-codigo">TERMINAL</p>
+                    <pre class="terminal"><code>SASS/paginas/_sass2.scss:56 DEBUG: 22em
+SASS/paginas/_sass2.scss:57 DEBUG: wa-columnas(5) = 240px
+SASS/paginas/_sass2.scss:58 DEBUG: Páginas del estudio: inicio, sass1, sass2, sass3, sass4, sass5, recomendaciones</code></pre>
+                </div>
+            </div>
+            <p>En los apuntes el mensaje sale como <code>Line 1 DEBUG: 22em</code>. Con Dart Sass sale el archivo y el número de línea, así que es fácil encontrar de dónde viene cada mensaje.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wenzel Addug · 2º DAW · Diseño de Interfaces Web</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+// ===========================================================
+// Ejemplos de SASS III (mixins.html)
+// ===========================================================
+
+@use "../componentes/variables" as *;
+@use "../componentes/mixins" as *;
+
+// --- Mixin sin parámetros (el .page-title de los apuntes) ---
+.titulo-pagina {
+    @include texto-grande;
+    padding: 4px;
+    margin-top: 10px;
+}
+
+// --- clearfix: sin él, la caja de fuera no rodea a las cajas flotantes ---
+.flotantes {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 3px solid $color-principal;
+    border-radius: $radio;
+
+    .caja-flotante {
+        float: left;
+        width: 120px;
+        margin-right: 10px;
+        padding: 15px 0;
+        text-align: center;
+        background-color: $color-suave;
+        border-radius: $radio;
+    }
+}
+
+.flotantes-arreglado {
+    @include clearfix;
+}
+
+// --- Un mixin que incluye otros dos ---
+.aviso-destacado {
+    @include destacado;
+    padding: 15px;
+    border-radius: $radio;
+}
+
+// --- Mixin con parámetro: transformar() ---
+.transformaciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px 0;
+}
+
+.caja-transformada {
+    @include caja-centrada($color-secundario);
+    width: 110px;
+    height: 110px;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: $radio;
+}
+
+.girada {
+    @include transformar(rotate(-12deg));
+}
+
+.escalada {
+    @include transformar(scale(0.8, 1.2));
+}
+
+.inclinada {
+    @include transformar(skew(-12deg));
+}
+
+// --- encabezados() con @media (como en el ejemploIII de clase) ---
+.demo-encabezados {
+    @include encabezados(1.5em);
+
+    @media #{$media} and (min-width: $ancho-tablet) {
+        @include encabezados(2em);
+    }
+
+    @media #{$media} and (min-width: $ancho-escritorio) {
+        @include encabezados(2.5em);
+    }
+
+    h2,
+    h3,
+    h4 {
+        margin: 5px 0;
+        line-height: 1.2;
+    }
+}
+
+// --- caja-centrada, el mixin de la presentación de clase ---
+.tarjeta-centrada {
+    @include caja-centrada($color-suave);
+    height: 120px;
+    font-weight: bold;
+    border-radius: $radio;
+}

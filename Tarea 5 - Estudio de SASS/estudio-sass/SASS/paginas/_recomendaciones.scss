@@ -1,0 +1,54 @@
+// ===========================================================
+// Ejemplos de las recomendaciones de alfonsomarin.com (recomendaciones.html)
+// ===========================================================
+// Los 9 botones del módulo de botones se crean en estilos.scss
+
+@use "../componentes/variables" as *;
+@use "../componentes/mixins" as *;
+
+// --- Ejemplo 1: prefijos de navegador con vendor-prefix ---
+.redondo {
+    @include caja-centrada($color-suave);
+    @include vendor-prefix(border-radius, 60px 10px);
+    height: 110px;
+    font-weight: bold;
+}
+
+// --- Ejemplo 2: las fuentes que se cargan en componentes/_fuentes.scss ---
+.muestra-fuente {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+}
+
+.fuente-nunito {
+    font-family: $fuente-texto;
+    font-weight: normal;
+}
+
+.fuente-nunito-negrita {
+    font-family: $fuente-texto;
+    font-weight: bold;
+}
+
+.fuente-fira {
+    font-family: $fuente-codigo;
+}
+
+// --- Ejemplo 3: opacidad de 0 a 100 ---
+.caja-opacidad {
+    display: inline-block;
+    width: 100px;
+    margin: 0 10px 10px 0;
+    padding: 15px 0;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    background-color: $color-principal;
+    border-radius: $radio;
+}
+
+@each $valor in 25, 50, 75, 100 {
+    .opacidad-#{$valor} {
+        @include opacidad($valor);
+    }
+}

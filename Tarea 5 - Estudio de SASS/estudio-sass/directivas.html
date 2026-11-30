@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASS IV: directivas de control · Apuntes de SASS</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body class="pagina-sass4">
+    <header class="cabecera">
+        <p class="subtitulo">Apuntes de SASS · SASS IV</p>
+        <h1>Directivas de control</h1>
+    </header>
+
+    <nav class="menu">
+        <a class="link" href="index.html">Inicio</a>
+        <a class="link" href="variables.html">SASS I</a>
+        <a class="link" href="reglas.html">SASS II</a>
+        <a class="link" href="mixins.html">SASS III</a>
+        <a class="link activo" href="directivas.html">SASS IV</a>
+        <a class="link" href="funciones.html">SASS V</a>
+        <a class="link" href="recomendaciones.html">Recomendaciones</a>
+    </nav>
+
+    <main class="contenedor">
+        <p>Las directivas de control sirven para poner unos estilos solo si se cumple una condición, o para repetir los mismos estilos con pequeños cambios. Son muy útiles dentro de los mixins. Todos estos ejemplos están en <code>paginas/_sass4.scss</code>.</p>
+
+        <section class="apartado">
+            <h2>@if, @else if y @else</h2>
+            <p><code>@if</code> solo pone los estilos si la condición no da <code>false</code> ni <code>null</code>. Con <code>@else if</code> y <code>@else</code> se pueden mirar más casos. He hecho un mixin para avisos que cambia de color según el tipo:</p>
+            <pre class="codigo"><code>@mixin aviso($tipo) {
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    border-left: 6px solid;      // sin color: coge el color del texto
+
+    @if $redondeado {
+        border-radius: 0 $radio $radio 0;
+    }
+
+    @if $tipo == exito {
+        color: hsl(145, 63%, 22%);
+        background-color: hsl(145, 50%, 90%);
+    } @else if $tipo == error {
+        color: hsl(4, 70%, 35%);
+        background-color: hsl(4, 80%, 93%);
+    } @else if $tipo == info {
+        color: hsl(210, 46%, 30%);
+        background-color: hsl(210, 60%, 92%);
+    } @else {
+        color: hsl(0, 0%, 25%);
+        background-color: hsl(0, 0%, 90%);
+    }
+}
+
+.aviso-exito {
+    @include aviso(exito);
+}
+...
+// "monstruo" no es ninguno de los tipos, así que entra en el @else
+.aviso-otro {
+    @include aviso(monstruo);
+}</code></pre>
+            <div class="resultado">
+                <div class="aviso-exito">aviso(exito): todo ha ido bien</div>
+                <div class="aviso-error">aviso(error): algo ha fallado</div>
+                <div class="aviso-info">aviso(info): un dato que conviene saber</div>
+                <div class="aviso-otro">aviso(monstruo): no es ningún tipo, así que entra en el @else</div>
+            </div>
+            <p>El primer <code>@if</code> usa el booleano <code>$redondeado</code> de <code>_variables.scss</code>: si lo pongo a <code>false</code>, los avisos salen con las esquinas rectas.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>@for: through y to</h2>
+            <p><code>@for</code> repite los estilos con un contador. La diferencia es que con <code>through</code> el último número también cuenta y con <code>to</code> no:</p>
+            <pre class="codigo"><code>@for $i from 1 through 3 {
+    .for-through-#{$i} {
+        width: 5em * $i;
+    }
+}
+
+@for $i from 1 to 3 {
+    .for-to-#{$i} {
+        width: 5em * $i;
+    }
+}</code></pre>
+            <div class="resultado">
+                <p class="titulo-codigo">FROM 1 THROUGH 3</p>
+                <div class="barra for-through-1">1</div>
+                <div class="barra for-through-2">2</div>
+                <div class="barra for-through-3">3</div>
+                <p class="titulo-codigo">FROM 1 TO 3</p>
+                <div class="barra for-to-1">1</div>
+                <div class="barra for-to-2">2</div>
+                <div class="barra for-to-3">3</div>
+            </div>
+            <p>La última barra ocupa todo el ancho porque la clase <code>.for-to-3</code> no existe en el CSS: con <code>to</code> el bucle se para en el 2.</p>
+        </section>
+
+        <section class="apartado">
+            <h2>@each con una lista</h2>
+            <p><code>@each</code> recorre una lista y en cada vuelta la variable tiene un valor. La interpolación <code>#{}</code> también funciona en el nombre de la propiedad: <code>border-#{$lado}</code> se convierte en <code>border-top</code>, <code>border-right</code>...</p>
+            <pre class="codigo"><code>@each $lado in top, right, bottom, left {
+    .borde-#{$lado} {
+        border-#{$lado}: 6px solid $color-principal;
+    }
+}</code></pre>
+            <div class="resultado">
+                <div class="caja-lado borde-top">top</div>
+                <div class="caja-lado borde-right">right</div>
+                <div class="caja-lado borde-bottom">bottom</div>
+                <div class="caja-lado borde-left">left</div>
+            </div>
+        </section>
+
+        <section class="apartado">
+            <h2>@each con asignación múltiple</h2>
+            <p>Si la lista está hecha de listas, en cada vuelta se pueden sacar varios valores a la vez. Es como el ejemplo de los animales de los apuntes, pero en vez de imágenes cambio el borde y el cursor:</p>
+            <pre class="codigo"><code>@each $nombre, $color, $cursor in
+    (normal, $color-principal, default),
+    (enlace, $color-secundario, pointer),
+    (mover, hsl(20, 70%, 40%), move),
+    (ayuda, hsl(265, 40%, 42%), help) {
+    .cursor-#{$nombre} {
+        border: 3px solid $color;
+        cursor: $cursor;
+    }
+}</code></pre>
+            <div class="resultado">
+                <div class="caja-lado cursor-normal">default</div>
+                <div class="caja-lado cursor-enlace">pointer</div>
+                <div class="caja-lado cursor-mover">move</div>
+                <div class="caja-lado cursor-ayuda">help</div>
+            </div>
+            <p>Pasa el ratón por encima de cada caja para ver su cursor. Las fuentes del proyecto también se cargan con un <code>@each</code> como este (está en la página de recomendaciones).</p>
+        </section>
+
+        <section class="apartado">
+            <h2>@each con un mapa</h2>
+            <p>Un mapa es una lista de parejas clave: valor, así que en cada vuelta saco la clave y el valor:</p>
+            <pre class="codigo"><code>@each $nombre, $tamano in (pequena: 0.8rem, normal: 1rem, grande: 1.5rem, enorme: 2rem) {
+    .letra-#{$nombre} {
+        font-size: $tamano;
+    }
+}</code></pre>
+            <div class="resultado">
+                <p class="letra-pequena">Letra pequeña (0.8rem)</p>
+                <p class="letra-normal">Letra normal (1rem)</p>
+                <p class="letra-grande">Letra grande (1.5rem)</p>
+                <p class="letra-enorme">Letra enorme (2rem)</p>
+            </div>
+            <p>Con otro <code>@each</code> así se pinta cada página del estudio con su color. El mapa <code>$temas</code> de <code>_variables.scss</code> tiene un color para cada página, y en <code>estilos.scss</code> se crean las clases <code>.pagina-inicio</code>, <code>.pagina-sass1</code>... que van en el <code>body</code>:</p>
+            <pre class="codigo"><code>@each $pagina, $color in $temas {
+    .pagina-#{$pagina} {
+        .cabecera {
+            background-color: $color;
+        }
+
+        .menu .activo {
+            color: $color;
+            border-bottom-color: $color;
+        }
+        ...
+    }
+}</code></pre>
+        </section>
+
+        <section class="apartado">
+            <h2>@while</h2>
+            <p><code>@while</code> repite los estilos mientras la condición sea verdadera. Es el ejemplo de los apuntes: empieza en 6 y va bajando de 2 en 2.</p>
+            <pre class="codigo"><code>$i: 6;
+
+@while $i > 0 {
+    .while-#{$i} {
+        width: 2em * $i;
+    }
+
+    $i: $i - 2;
+}</code></pre>
+            <div class="resultado">
+                <div class="barra while-6">6</div>
+                <div class="barra while-4">4</div>
+                <div class="barra while-2">2</div>
+            </div>
+            <p>Hay que acordarse de cambiar <code>$i</code> dentro del bucle. Si no, la condición nunca deja de cumplirse y el bucle no termina.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wenzel Addug · 2º DAW · Diseño de Interfaces Web</p>
+    </footer>
+</body>
+</html>
