@@ -1,0 +1,70 @@
+// Estilos generales de la página
+
+@use "colores" as *;
+@use "dimensiones" as *;
+@use "mixins" as *;
+
+/* Web desarrollada por #{$autor} para el estudio de SASS */
+
+/*! Este comentario sale también en el CSS comprimido */
+
+body {
+    background-color: $color-fondo;
+    color: $color-base;
+    line-height: 1.6;
+
+    // propiedades anidadas
+    font: {
+        family: Arial, Helvetica, sans-serif;
+        size: 1rem;
+    }
+}
+
+// contenedor general (en el ejemplo de clase era .contenedor)
+.container {
+    @include centrado;
+    max-width: $main-container-width;
+    padding: 1rem;
+    background-color: #ffffff;
+}
+
+header {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: #ffffff;
+    background-color: $color-secundario;
+
+    h1 {
+        margin: 0;
+    }
+
+    p {
+        margin: 0.3rem 0 0;
+    }
+}
+
+h2 {
+    margin-top: 2rem;
+    color: $color-principal;
+    border-bottom: 3px solid $color-suave;
+}
+
+code,
+pre {
+    font-family: Consolas, monospace;
+    background-color: $color-suave;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: $border-radius-small;
+}
+
+footer {
+    margin-top: 2rem;
+    padding: 1rem;
+    text-align: center;
+    color: azure;
+    background-color: #444141;   // el color del pie del ejemploI de clase
+}

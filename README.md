@@ -11,7 +11,7 @@ Trabajos del módulo **Diseño de Interfaces Web (DIW)** de 2º de DAW, curso 20
 | [Tarea 2 - Selectores](./Tarea%202%20-%20Selectores) | Ejercicios con los distintos tipos de selectores, especificidad y herencia |
 | [Tarea 3 - Unidades de medida y colores](./Tarea%203%20-%20Unidades%20de%20medida%20y%20colores) | Medidas relativas (em, ex, %), formas de escribir un color y canal alfa |
 | [Tarea 4 - Instalar Sass](./Tarea%204%20-%20Instalar%20Sass) | Instalar Sass por línea de comandos en una máquina virtual Ubuntu y una página de prueba con Sass |
-| [Tarea 5 - Estudio de SASS](./Tarea%205%20-%20Estudio%20de%20SASS) | Apuntes de SASS hechos con SASS: una página con ejemplos para cada parte de la teoría |
+| [Tarea 5 - Estudio de SASS](./Tarea%205%20-%20Estudio%20de%20SASS) | Proyecto de clase retocado con Sass siguiendo el curso de OpenWebinars: parciales, SassDoc y Gulp |
 | [Tarea en clase - Selectores avanzados](./Tarea%20en%20clase%20-%20Selectores%20avanzados) | Dar estilo a una página solo con selectores avanzados, sin clases ni ids |
 
 Cada carpeta tiene su propio README con lo que hay dentro.
@@ -36,7 +36,7 @@ git clone https://github.com/WenzelAddug/2-DAW-Dise-oInterface.git
 
 - HTML5
 - CSS3 (Flexbox, Grid y animaciones)
-- Sass (Dart Sass)
+- Sass (Dart Sass), SassDoc y Gulp
 - Figma, para el prototipo
 
 ## Autor

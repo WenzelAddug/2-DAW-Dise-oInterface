@@ -1,0 +1,68 @@
+//// @author Wenzel Addug
+
+// Paleta de colores del proyecto.
+// Todas las variables llevan !default para poder cambiarlas desde fuera.
+
+// Colores generales
+
+/// Color de fondo de la página
+/// @group colores
+$color-fondo: hsl(0, 0%, 94%) !default;
+
+/// Color del texto
+/// @group colores
+$color-base: #333333 !default;
+
+/// Color principal (el #3B6CA1 de la presentación de clase)
+/// @group colores
+$color-principal: hsl(210, 46%, 43%) !default;
+
+/// Color secundario (el #2E7A61 de la presentación de clase)
+/// @group colores
+$color-secundario: hsl(160, 45%, 33%) !default;
+
+/// Color claro para fondos (el #DFF5EA del mixin caja-centrada)
+/// @group colores
+$color-suave: hsl(150, 52%, 92%) !default;
+
+// Colores de la barra de menú
+
+/// Color de fondo de la barra de menú
+/// @group menu
+$navbar-background-color: $color-principal !default;
+
+/// Color del texto del menú al pasar el ratón
+/// @group menu
+$navbar-color-hover: #ffffff !default;
+
+// Colores de los botones
+
+/// Color de los botones de error
+/// @group botones
+$color-error: hsl(4, 70%, 46%) !default;
+
+/// Color de los botones de aviso
+/// @group botones
+$color-warning: hsl(45, 100%, 51%) !default;
+
+/// Color de los botones de aceptar
+/// @group botones
+$color-accepted: hsl(145, 63%, 30%) !default;
+
+/// Color de los botones normales
+/// @group botones
+$color-normal: $color-principal !default;
+
+/// Color de la sombra de los botones al pasar el ratón
+/// @group botones
+$color-sombra: #888888 !default;
+
+// Colores de las tablas
+
+/// Fondo de las columnas pares de las tablas
+/// @group tablas
+$color-col-pares: $color-suave !default;
+
+/// Fondo de las columnas impares de las tablas
+/// @group tablas
+$color-col-impares: #ffffff !default;

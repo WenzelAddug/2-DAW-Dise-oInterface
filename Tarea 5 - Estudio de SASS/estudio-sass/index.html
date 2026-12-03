@@ -3,180 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empecemos con SASS · Apuntes de SASS</title>
-    <!-- Siempre se enlaza el CSS que genera Sass, nunca el .scss -->
-    <link rel="stylesheet" href="CSS/estilos.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Estudio de SASS</title>
 </head>
-<body class="pagina-inicio">
-    <header class="cabecera">
-        <p class="subtitulo">Apuntes de SASS · Estudio de Wenzel Addug</p>
+<body>
+    <header>
         <h1>Empecemos con SASS</h1>
+        <p>Estudio de SASS - Wenzel Addug</p>
     </header>
 
-    <nav class="menu">
-        <a class="link activo" href="index.html">Inicio</a>
-        <a class="link" href="variables.html">SASS I</a>
-        <a class="link" href="reglas.html">SASS II</a>
-        <a class="link" href="mixins.html">SASS III</a>
-        <a class="link" href="directivas.html">SASS IV</a>
-        <a class="link" href="funciones.html">SASS V</a>
-        <a class="link" href="recomendaciones.html">Recomendaciones</a>
+    <nav>
+        <ul>
+            <li class="active"><a href="index.html">Inicio</a></li>
+            <li><a href="variables.html">Tipos de datos</a></li>
+            <li><a href="sassdoc/index.html">Documentación</a></li>
+        </ul>
     </nav>
 
-    <main class="contenedor">
-        <section class="apartado">
-            <h2>¿Qué es SASS?</h2>
-            <p>Sass son las siglas de <strong>Syntactically Awesome Style Sheets</strong>. Es un preprocesador de CSS: le añade cosas de los lenguajes de programación, como variables, anidación, mixins, funciones, bucles y condicionales.</p>
-            <p>Lo diseñó Hampton Catlin y lo desarrolló Natalie Weizenbaum en 2006. Al principio estaba hecho en Ruby, pero ahora la versión oficial es <strong>Dart Sass</strong>, que es más rápida y más fácil de instalar. Todo el CSS normal funciona dentro de un archivo <code>.scss</code>, así que se puede empezar poco a poco.</p>
-        </section>
+    <div class="container">
+        <h2>¿Qué es SASS?</h2>
+        <p>Sass (Syntactically Awesome Style Sheets) es un preprocesador de CSS. Añade a CSS cosas de los lenguajes de programación: variables, anidamiento, mixins, funciones y estructuras de control. El navegador no entiende Sass, así que hay que compilar los archivos <code>.scss</code> para obtener un <code>.css</code> normal.</p>
+        <p>Para este estudio he retocado el proyecto de clase siguiendo la estructura del curso de OpenWebinars: cada parte de la página está en su propio parcial dentro de la carpeta <code>scss</code>, y todo se une en <code>styles.scss</code>.</p>
 
-        <section class="apartado">
-            <h2>¿Cómo funciona?</h2>
-            <p>El navegador no entiende Sass. Por eso hay que <strong>transpilar</strong> el código: el compilador lee los archivos <code>.scss</code> y escribe un archivo <code>.css</code> normal.</p>
-            <div class="esquema">
-                <div class="paso"><strong>SASS/estilos.scss</strong>Escribo con variables, mixins...</div>
-                <span class="flecha">&rarr;</span>
-                <div class="paso"><strong>Dart Sass</strong>Transpila el código</div>
-                <span class="flecha">&rarr;</span>
-                <div class="paso"><strong>CSS/estilos.css</strong>CSS normal para el navegador</div>
+        <h2>Lo que he estudiado</h2>
+        <div class="row">
+            <div class="col-2">
+                <figure class="card">
+                    <div class="card__numero">1</div>
+                    <figcaption>Variables, anidamiento e interpolación</figcaption>
+                </figure>
             </div>
-            <p class="nota">En el HTML siempre se enlaza el archivo .css que genera Sass, nunca el .scss.</p>
-        </section>
-
-        <section class="apartado">
-            <h2>Cómo compilo el proyecto</h2>
-            <p>En clase usamos Visual Studio Code con dos extensiones: <strong>Live Server</strong> de Ritwick Dey y <strong>Live Sass Compiler</strong>. Después de instalarlas hay que cerrar y volver a abrir VS Code, y es importante abrir la carpeta del proyecto. En la configuración de Live Sass Compiler he puesto el formato <code>expanded</code> y que guarde el CSS en la carpeta CSS (está en <code>.vscode/settings.json</code>):</p>
-            <p class="titulo-codigo">SETTINGS.JSON</p>
-            <pre class="codigo"><code>"liveSassCompile.settings.formats": [
-    {
-        "format": "expanded",
-        "extensionName": ".css",
-        "savePath": "/CSS"
-    }
-]</code></pre>
-            <p>También se puede compilar desde la terminal con Dart Sass, que instalé en la tarea "Instalar Sass":</p>
-            <p class="titulo-codigo">TERMINAL</p>
-            <pre class="codigo"><code>sass SASS/estilos.scss CSS/estilos.css     # compila una vez
-sass --watch SASS:CSS                      # compila cada vez que guardo
-sass --style=compressed --no-source-map SASS/estilos.scss CSS/estilos.min.css</code></pre>
-            <table>
-                <caption>Formatos de salida (de la presentación de clase)</caption>
-                <tr>
-                    <th>Formato</th>
-                    <th>Cómo queda el CSS</th>
-                </tr>
-                <tr>
-                    <td>expanded</td>
-                    <td>Legible y con saltos de línea. Es el que uso para estudiar.</td>
-                </tr>
-                <tr>
-                    <td>compact</td>
-                    <td>Una regla en cada línea.</td>
-                </tr>
-                <tr>
-                    <td>compressed</td>
-                    <td>Sin espacios. Es el que menos pesa, para producción.</td>
-                </tr>
-                <tr>
-                    <td>nested</td>
-                    <td>Con sangría según la jerarquía del SCSS.</td>
-                </tr>
-            </table>
-            <p class="nota">Dart Sass solo admite expanded y compressed. Si pruebo con compact en la terminal, da el error "compact" is not an allowed value for option "--style".</p>
-        </section>
-
-        <section class="apartado">
-            <h2>Ventajas y desventajas</h2>
-            <div class="ventajas">
-                <div class="caja-lista">
-                    <h3>Ventajas</h3>
-                    <ul>
-                        <li>Se tarda menos en crear y mantener el CSS.</li>
-                        <li>Los estilos se pueden separar en varios archivos (parciales), algo muy importante en los proyectos grandes.</li>
-                        <li>Tiene variables, listas, funciones, bucles y condicionales.</li>
-                        <li>Puede generar el CSS normal para desarrollo o comprimido para producción.</li>
-                        <li>Dart Sass se instala en pocos minutos y casi no tiene dependencias.</li>
-                    </ul>
-                </div>
-                <div class="caja-lista contras">
-                    <h3>Desventajas</h3>
-                    <ul>
-                        <li>Hay que aprender una herramienta nueva.</li>
-                        <li>Hay que esperar un poco a que compile, sobre todo si el SCSS es muy grande.</li>
-                        <li>La sintaxis es más compleja que la de CSS, y si se abusa de la anidación el código se lee peor.</li>
-                    </ul>
-                </div>
+            <div class="col-2">
+                <figure class="card">
+                    <div class="card__numero">2</div>
+                    <figcaption>Estructuras de control y funciones</figcaption>
+                </figure>
             </div>
-        </section>
-
-        <section class="apartado">
-            <h2>Índice del estudio</h2>
-            <p>Cada página es una parte de la teoría. En todas explico el concepto, pongo el código SCSS que he usado y debajo se ve el resultado.</p>
-            <div class="indice">
-                <a class="tarjeta tarjeta-sass1" href="variables.html">
-                    <h3>SASS I</h3>
-                    <p>Comentarios, anidación, selector padre, propiedades anidadas, tipos de datos y variables.</p>
-                </a>
-                <a class="tarjeta tarjeta-sass2" href="reglas.html">
-                    <h3>SASS II</h3>
-                    <p>Reglas @: @import (ahora @use), @media, @extend y @debug.</p>
-                </a>
-                <a class="tarjeta tarjeta-sass3" href="mixins.html">
-                    <h3>SASS III</h3>
-                    <p>Mixins con @mixin e @include, con y sin parámetros.</p>
-                </a>
-                <a class="tarjeta tarjeta-sass4" href="directivas.html">
-                    <h3>SASS IV</h3>
-                    <p>Directivas de control: @if, @for, @each y @while.</p>
-                </a>
-                <a class="tarjeta tarjeta-sass5" href="funciones.html">
-                    <h3>SASS V</h3>
-                    <p>Funciones de Sass y funciones propias con @function.</p>
-                </a>
-                <a class="tarjeta tarjeta-recomendaciones" href="recomendaciones.html">
-                    <h3>Recomendaciones</h3>
-                    <p>Los ejemplos de uso y los consejos de alfonsomarin.com.</p>
-                </a>
+            <div class="col-2">
+                <figure class="card is-active">
+                    <div class="card__numero">3</div>
+                    <figcaption>Directivas: @use, @extend, @debug, @at-root, @media</figcaption>
+                </figure>
             </div>
-        </section>
+            <div class="col-2">
+                <figure class="card">
+                    <div class="card__numero">4</div>
+                    <figcaption>Mixins con y sin parámetros</figcaption>
+                </figure>
+            </div>
+        </div>
+        <p>Pasa el ratón por encima de una tarjeta y el número gira (mixins <code>girar()</code> y <code>duracion()</code>). La tarjeta 3 tiene la clase <code>is-active</code>, que está hecha con <code>@at-root</code>.</p>
 
-        <section class="apartado">
-            <h2>Cómo está organizado</h2>
-            <p class="titulo-codigo">CARPETAS DEL PROYECTO</p>
-            <pre class="codigo"><code>estudio-sass/
-    index.html, variables.html, reglas.html...   las 7 páginas
-    CSS/
-        estilos.css         lo genera Sass (no se toca a mano)
-        estilos.css.map
-    SASS/
-        estilos.scss        el archivo principal, que une todos los parciales
-        componentes/        variables, funciones, mixins, botones y las partes comunes
-        paginas/            los ejemplos de cada página
-    fuentes/                Nunito y Fira Code en .woff2</code></pre>
-            <p>Es el proyecto <strong>ejemplo-sass</strong> que hicimos en clase, retocado. Además de añadir las páginas nuevas, he cambiado estas cosas:</p>
-            <ul>
-                <li>Los parciales <code>_nestings</code> y <code>_piepagina</code> no tenían la extensión <code>.scss</code>. Ahora son <code>_menu.scss</code> y <code>_piepagina.scss</code>, y la tabla de <code>estilos3.scss</code> está en <code>_tablas.scss</code>.</li>
-                <li><code>variables.html</code> enlazaba <code>SASS/estilos.css</code>, que no existe, y salía sin estilos. Ahora todas las páginas enlazan <code>CSS/estilos.css</code>.</li>
-                <li>En el <code>box-shadow</code> ponía <code>Opx</code> con la letra O, y el navegador no hacía la sombra.</li>
-                <li>Las páginas tenían <code>lang="en"</code>, pero están en español.</li>
-                <li>Uso <code>@use</code> en vez de <code>@import</code>, y las funciones de los módulos (<code>map.get()</code>, <code>color.adjust()</code>, <code>math.div()</code>) en vez de <code>map-get()</code>, <code>lighten()</code> o dividir con <code>/</code>, porque Dart Sass 1.108.2 avisa de que lo antiguo está obsoleto.</li>
-            </ul>
-        </section>
+        <h2>Dónde está cada cosa</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Parcial</th>
+                    <th>Qué hace</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Variables con !default</td>
+                    <td>_colores.scss, _dimensiones.scss</td>
+                    <td>Colores, bordes, columnas y el mapa de puntos de corte</td>
+                </tr>
+                <tr>
+                    <td>Anidamiento y &amp;</td>
+                    <td>_menu.scss, _cards.scss</td>
+                    <td>El menú, el :hover y la clase .card__numero</td>
+                </tr>
+                <tr>
+                    <td>@for y funciones</td>
+                    <td>_layout.scss, _tablas.scss</td>
+                    <td>Las 8 columnas del layout y los colores de esta tabla</td>
+                </tr>
+                <tr>
+                    <td>Mapas, @each y @extend</td>
+                    <td>_botones.scss</td>
+                    <td>Los cuatro botones de abajo, a partir de %btn</td>
+                </tr>
+                <tr>
+                    <td>@while y listas</td>
+                    <td>_utilities.scss</td>
+                    <td>Las clases .fondo-1 a .fondo-4</td>
+                </tr>
+                <tr>
+                    <td>@debug, @warn y @error</td>
+                    <td>_mensajes.scss, _mixins.scss</td>
+                    <td>Mensajes en la terminal al compilar</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Las columnas pares e impares tienen distinto color gracias a la función <code>color-columna()</code>.</p>
 
-        <section class="apartado">
-            <h2>Enlaces</h2>
-            <ul>
-                <li><a href="https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/tutorial-de-sass/">Tutorial de SASS</a> (IONOS)</li>
-                <li><a href="https://www.youtube.com/watch?v=mHp2nr2kErs">Aprende SASS en 20 minutos</a></li>
-                <li><a href="https://sass-lang.com/documentation/">Documentación oficial de Sass</a></li>
-                <li><a href="https://alfonsomarin.com/sass-iv-ejemplos-de-uso-y-recomendaciones/">Sass IV: ejemplos de uso y recomendaciones</a> (alfonsomarin.com)</li>
-                <li><a href="https://uniwebsidad.com/libros/sass">Libro de Sass</a> (uniwebsidad)</li>
-            </ul>
-        </section>
-    </main>
+        <h2>Botones</h2>
+        <div class="p-2">
+            <span class="btn-error">Error</span>
+            <a class="btn-warning" href="#">Warning</a>
+            <input type="button" class="btn-accepted" value="Accepted">
+            <div class="btn-normal">Normal</div>
+        </div>
+        <p>Los cuatro salen de un mapa con <code>@each</code> y heredan de <code>%btn</code> con <code>@extend</code>. Funcionan en un span, un enlace, un input y un div porque normalize.css quita los estilos que ponen los navegadores.</p>
+
+        <h2>Layout de 8 columnas</h2>
+        <div class="row">
+            <div class="col-8"><div class="demo-col">col-8</div></div>
+        </div>
+        <div class="row">
+            <div class="col-4"><div class="demo-col">col-4</div></div>
+            <div class="col-4"><div class="demo-col">col-4</div></div>
+        </div>
+        <div class="row">
+            <div class="col-3"><div class="demo-col">col-3</div></div>
+            <div class="col-5"><div class="demo-col">col-5</div></div>
+        </div>
+        <div class="row">
+            <div class="col-2"><div class="demo-col">col-2</div></div>
+            <div class="col-2"><div class="demo-col">col-2</div></div>
+            <div class="col-2"><div class="demo-col">col-2</div></div>
+            <div class="col-2"><div class="demo-col">col-2</div></div>
+        </div>
+        <p>El ancho de cada columna lo calcula <code>anchura-col()</code>. En el móvil ocupan todo el ancho; desde 768px (punto de corte "medio") se ponen en fila.</p>
+
+        <h2>Cómo se compila</h2>
+        <p>Con Sass desde la terminal:</p>
+        <pre>sass scss/styles.scss css/styles.css
+sass --watch scss/styles.scss css/styles.css</pre>
+        <p>O con el workflow de Gulp del curso (<code>gulpfile.js</code>), que borra el CSS viejo, compila el Sass y genera la documentación con SassDoc:</p>
+        <pre>npm install
+npx gulp</pre>
+    </div>
 
     <footer>
-        <p>Wenzel Addug · 2º DAW · Diseño de Interfaces Web</p>
+        <p>Wenzel Addug - 2º DAW - Diseño de Interfaces Web</p>
     </footer>
 </body>
 </html>

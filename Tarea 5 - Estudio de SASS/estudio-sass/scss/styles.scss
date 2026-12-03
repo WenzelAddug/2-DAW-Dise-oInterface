@@ -1,0 +1,16 @@
+//// @author Wenzel Addug
+
+// Hoja principal del estudio de SASS.
+// Cada parte está en su parcial (archivo con _), como en el curso de OpenWebinars.
+// En el curso se usaba @import, pero en Dart Sass 1.108.2 está obsoleto
+// y da un aviso al compilar, así que uso @use.
+
+@use "../vendors/normalize";
+@use "base";
+@use "menu";
+@use "layout";
+@use "cards";
+@use "botones";
+@use "tablas";
+@use "utilities";
+@use "mensajes";

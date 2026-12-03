@@ -1,0 +1,70 @@
+// Mixins del proyecto
+
+@use "sass:map";
+@use "colores" as *;
+@use "dimensiones" as *;
+
+/// Centra un bloque horizontalmente
+/// @group layout
+@mixin centrado {
+    margin: 0 auto;
+}
+
+/// Fila flexible para el layout
+/// @group layout
+@mixin flex-fila {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/// Media query a partir de un punto de corte del mapa $breakpoints
+/// Si el punto de corte no existe, para la compilación con @error
+/// @parameter {string} $tamano - "pequeno", "medio" o "grande"
+/// @group layout
+@mixin pantalla($tamano) {
+    @if map.has-key($breakpoints, $tamano) {
+        @media (min-width: map.get($breakpoints, $tamano)) {
+            @content;
+        }
+    } @else {
+        @error "No existe el punto de corte #{$tamano}";
+    }
+}
+
+/// Fondo con degradado para los botones
+/// @parameter {color} $color-inicial - Color de arriba
+/// @parameter {color} $color-final [$color-base] - Color de abajo
+/// @group botones
+@mixin degradado($color-inicial, $color-final: $color-base) {
+    background-image: linear-gradient(to bottom, $color-inicial 70%, $color-final 100%);
+}
+
+/// Duración de las transiciones
+/// @parameter {number} $segundos - Segundos que dura
+/// @group cards
+@mixin duracion($segundos) {
+    transition: transform #{$segundos}s linear;
+}
+
+/// Gira un elemento los grados que le pase (con prefijos)
+/// @parameter {number} $grados - Grados que gira
+/// @group cards
+@mixin girar($grados) {
+    -webkit-transform: rotate(#{$grados}deg);
+    -ms-transform: rotate(#{$grados}deg);
+    transform: rotate(#{$grados}deg);
+}
+
+/// Caja con el contenido centrado (el mixin de la presentación de clase)
+/// @parameter {color} $fondo - Color de fondo
+/// @parameter {number} $radio [$border-radius] - Redondeado (parámetro opcional)
+/// @group cards
+@mixin caja-centrada($fondo, $radio: $border-radius) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $fondo;
+    border-radius: $radio;
+}

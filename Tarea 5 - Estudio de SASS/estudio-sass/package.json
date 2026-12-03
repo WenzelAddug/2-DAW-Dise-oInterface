@@ -1,0 +1,17 @@
+{
+  "name": "estudio-sass",
+  "version": "1.0.0",
+  "description": "Estudio de SASS para Diseño de Interfaces Web (2º DAW)",
+  "scripts": {
+    "build": "gulp"
+  },
+  "author": "Wenzel Addug",
+  "license": "ISC",
+  "devDependencies": {
+    "del": "^6.1.1",
+    "gulp": "^5.0.1",
+    "gulp-sass": "^6.0.1",
+    "sass": "^1.108.2",
+    "sassdoc": "^2.7.4"
+  }
+}
