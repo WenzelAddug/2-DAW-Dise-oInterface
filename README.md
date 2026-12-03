@@ -12,9 +12,9 @@ Trabajos del módulo **Diseño de Interfaces Web (DIW)** de 2º de DAW, curso 20
 | [Tarea 3 - Unidades de medida y colores](./1%C2%BAEVA/Tarea%203%20-%20Unidades%20de%20medida%20y%20colores) | Medidas relativas (em, ex, %), formas de escribir un color y canal alfa |
 | [Tarea 4 - Instalar Sass](./Tarea%204%20-%20Instalar%20Sass) | Instalar Sass por línea de comandos en una máquina virtual Ubuntu y una página de prueba con Sass |
 | [Tarea 5 - Estudio de SASS](./Tarea%205%20-%20Estudio%20de%20SASS) | Proyecto de clase retocado con Sass siguiendo el curso de OpenWebinars: parciales, SassDoc y Gulp |
-| [Tarea en clase - Selectores avanzados](./Tarea%20en%20clase%20-%20Selectores%20avanzados) | Dar estilo a una página solo con selectores avanzados, sin clases ni ids |
+| [Tarea en clase - Selectores avanzados](./1%C2%BAEVA/Tarea%20en%20clase%20-%20Selectores%20avanzados) | Dar estilo a una página solo con selectores avanzados, sin clases ni ids |
 
-La web y las tareas 1 a 3 están dentro de la carpeta `1ºEVA`. Cada carpeta tiene su propio README con lo que hay dentro.
+La web, las tareas 1 a 3 y la tarea en clase de selectores avanzados están dentro de la carpeta `1ºEVA`. Cada carpeta tiene su propio README con lo que hay dentro.
 
 ## Ver la web
 
