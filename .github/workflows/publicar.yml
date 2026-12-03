@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "Mi Instituto Diseño Interface (Fase2)/**"
+      - "1ºEVA/Mi Instituto Diseño Interface (Fase2)/**"
   # También se puede lanzar a mano desde la pestaña Actions
   workflow_dispatch:
 
@@ -35,7 +35,7 @@ jobs:
       - name: Subir la carpeta de la web
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "Mi Instituto Diseño Interface (Fase2)"
+          path: "1ºEVA/Mi Instituto Diseño Interface (Fase2)"
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
