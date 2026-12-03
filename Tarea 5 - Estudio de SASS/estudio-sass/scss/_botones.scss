@@ -1,11 +1,5 @@
-// Botones con un mapa, @each, un placeholder (%btn) y @extend
+// Botones con un mapa, @each y @extend
 
-@use "colores" as *;
-@use "dimensiones" as *;
-@use "mixins" as *;
-
-/// Mapa con el nombre de cada botón y su color
-/// @group botones
 $btn-colors: (
     "error": $color-error,
     "warning": $color-warning,
@@ -13,21 +7,17 @@ $btn-colors: (
     "normal": $color-normal
 );
 
-// %btn no sale en el CSS, solo sirve para extenderlo
 %btn {
     display: inline-block;
-    margin: 0.2rem;
     padding: 0.5rem 1rem;
-    text-align: center;
-    text-decoration: none;
     border: none;
-    border-radius: $border-radius-small;
+    border-radius: 0.2rem;
     color: #ffffff;
     font-size: 1rem;
-    cursor: pointer;
+    text-decoration: none;
 
     &:hover {
-        box-shadow: 0.3rem 0.3rem $color-sombra;
+        box-shadow: 0.3rem 0.3rem #888888;
     }
 }
 
@@ -35,10 +25,10 @@ $btn-colors: (
     .btn-#{$nombre} {
         @extend %btn;
         @include degradado($color);
-
-        // en el amarillo el texto blanco no se lee
-        @if $nombre == "warning" {
-            color: $color-base;
-        }
     }
+}
+
+// el amarillo con texto oscuro para que se lea
+.btn-warning {
+    color: $color-base;
 }

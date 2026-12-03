@@ -1,35 +1,29 @@
-// Maquetación de 8 columnas con @for y la función anchura-col()
-
-@use "dimensiones" as *;
-@use "funciones" as *;
-@use "mixins" as *;
+// Layout de 8 columnas
 
 .row {
-    @include flex-fila;
-    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
 }
 
-// En el móvil todas las columnas ocupan todo el ancho
+// en el móvil todas las columnas ocupan el 100%
 [class^="col-"] {
     width: 100%;
-    box-sizing: border-box;
     padding: 0.5rem;
+    box-sizing: border-box;
 }
 
-// A partir de la pantalla "medio" cada columna tiene su ancho
-@include pantalla("medio") {
+// a partir de 768px cada columna tiene su ancho
+@media (min-width: $pantalla-media) {
     @for $i from 1 through $num-columnas {
-        .row > .col-#{$i} {
+        .col-#{$i} {
             width: anchura-col($i);
         }
     }
 }
 
-// Cajas para ver el layout en la página
 .demo-col {
-    padding: 0.5rem 0;
+    padding: 0.5rem;
     text-align: center;
     color: #ffffff;
-    background-color: hsl(210, 46%, 60%);
-    border-radius: $border-radius-small;
+    background-color: $color-principal;
 }

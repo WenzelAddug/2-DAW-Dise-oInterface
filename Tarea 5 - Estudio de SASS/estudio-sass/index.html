@@ -22,8 +22,8 @@
 
     <div class="container">
         <h2>¿Qué es SASS?</h2>
-        <p>Sass (Syntactically Awesome Style Sheets) es un preprocesador de CSS. Añade a CSS cosas de los lenguajes de programación: variables, anidamiento, mixins, funciones y estructuras de control. El navegador no entiende Sass, así que hay que compilar los archivos <code>.scss</code> para obtener un <code>.css</code> normal.</p>
-        <p>Para este estudio he retocado el proyecto de clase siguiendo la estructura del curso de OpenWebinars: cada parte de la página está en su propio parcial dentro de la carpeta <code>scss</code>, y todo se une en <code>styles.scss</code>.</p>
+        <p>Sass es un preprocesador de CSS. Nos deja usar variables, anidamiento, mixins, funciones y bucles. El navegador no entiende Sass, por eso hay que compilar el archivo <code>.scss</code> para tener un <code>.css</code>.</p>
+        <p>He retocado el proyecto de clase con la estructura del curso de OpenWebinars: cada parte está en un parcial de la carpeta <code>scss</code> y todo se importa en <code>styles.scss</code>.</p>
 
         <h2>Lo que he estudiado</h2>
         <div class="row">
@@ -42,7 +42,7 @@
             <div class="col-2">
                 <figure class="card is-active">
                     <div class="card__numero">3</div>
-                    <figcaption>Directivas: @use, @extend, @debug, @at-root, @media</figcaption>
+                    <figcaption>Directivas: @import, @extend, @debug, @at-root, @media</figcaption>
                 </figure>
             </div>
             <div class="col-2">
@@ -52,7 +52,7 @@
                 </figure>
             </div>
         </div>
-        <p>Pasa el ratón por encima de una tarjeta y el número gira (mixins <code>girar()</code> y <code>duracion()</code>). La tarjeta 3 tiene la clase <code>is-active</code>, que está hecha con <code>@at-root</code>.</p>
+        <p>Si pasas el ratón por una tarjeta, el número gira (mixin <code>girar()</code>). La tarjeta 3 tiene la clase <code>is-active</code>, hecha con <code>@at-root</code>.</p>
 
         <h2>Dónde está cada cosa</h2>
         <table>
@@ -65,38 +65,38 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>Variables con !default</td>
-                    <td>_colores.scss, _dimensiones.scss</td>
-                    <td>Colores, bordes, columnas y el mapa de puntos de corte</td>
+                    <td>Variables</td>
+                    <td>_variables.scss</td>
+                    <td>Colores, medidas y número de columnas</td>
                 </tr>
                 <tr>
                     <td>Anidamiento y &amp;</td>
-                    <td>_menu.scss, _cards.scss</td>
-                    <td>El menú, el :hover y la clase .card__numero</td>
+                    <td>_menu.scss, _tarjetas.scss</td>
+                    <td>El menú, el :hover y .card__numero</td>
                 </tr>
                 <tr>
                     <td>@for y funciones</td>
                     <td>_layout.scss, _tablas.scss</td>
-                    <td>Las 8 columnas del layout y los colores de esta tabla</td>
+                    <td>Las columnas del layout y los colores de esta tabla</td>
                 </tr>
                 <tr>
                     <td>Mapas, @each y @extend</td>
                     <td>_botones.scss</td>
-                    <td>Los cuatro botones de abajo, a partir de %btn</td>
+                    <td>Los botones, a partir de %btn</td>
                 </tr>
                 <tr>
-                    <td>@while y listas</td>
-                    <td>_utilities.scss</td>
-                    <td>Las clases .fondo-1 a .fondo-4</td>
+                    <td>@while</td>
+                    <td>_utilidades.scss</td>
+                    <td>Las clases .m-1 a .m-3</td>
                 </tr>
                 <tr>
-                    <td>@debug, @warn y @error</td>
-                    <td>_mensajes.scss, _mixins.scss</td>
+                    <td>@debug y @warn</td>
+                    <td>_mensajes.scss</td>
                     <td>Mensajes en la terminal al compilar</td>
                 </tr>
             </tbody>
         </table>
-        <p>Las columnas pares e impares tienen distinto color gracias a la función <code>color-columna()</code>.</p>
+        <p>Las columnas pares e impares tienen distinto color con la función <code>color-columna()</code>.</p>
 
         <h2>Botones</h2>
         <div class="p-2">
@@ -105,7 +105,7 @@
             <input type="button" class="btn-accepted" value="Accepted">
             <div class="btn-normal">Normal</div>
         </div>
-        <p>Los cuatro salen de un mapa con <code>@each</code> y heredan de <code>%btn</code> con <code>@extend</code>. Funcionan en un span, un enlace, un input y un div porque normalize.css quita los estilos que ponen los navegadores.</p>
+        <p>Los cuatro salen de un mapa con <code>@each</code> y heredan de <code>%btn</code> con <code>@extend</code>.</p>
 
         <h2>Layout de 8 columnas</h2>
         <div class="row">
@@ -125,15 +125,11 @@
             <div class="col-2"><div class="demo-col">col-2</div></div>
             <div class="col-2"><div class="demo-col">col-2</div></div>
         </div>
-        <p>El ancho de cada columna lo calcula <code>anchura-col()</code>. En el móvil ocupan todo el ancho; desde 768px (punto de corte "medio") se ponen en fila.</p>
+        <p>El ancho lo calcula la función <code>anchura-col()</code>. En el móvil ocupan todo el ancho y desde 768px se ponen en fila.</p>
 
         <h2>Cómo se compila</h2>
-        <p>Con Sass desde la terminal:</p>
-        <pre>sass scss/styles.scss css/styles.css
-sass --watch scss/styles.scss css/styles.css</pre>
-        <p>O con el workflow de Gulp del curso (<code>gulpfile.js</code>), que borra el CSS viejo, compila el Sass y genera la documentación con SassDoc:</p>
-        <pre>npm install
-npx gulp</pre>
+        <pre>sass scss/styles.scss css/styles.css</pre>
+        <p>Sale un aviso de que @import está obsoleto, pero compila bien. También se puede hacer con Gulp (<code>npm install</code> y <code>npx gulp</code>), que borra el CSS, lo compila y genera la documentación con SassDoc.</p>
     </div>
 
     <footer>

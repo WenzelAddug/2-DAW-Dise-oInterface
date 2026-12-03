@@ -1,10 +1,7 @@
-// Menú hecho con anidamiento (era el parcial _nestings del ejemplo de clase)
-
-@use "colores" as *;
+// Menú con anidamiento
 
 nav {
-    background-color: $navbar-background-color;
-    padding: 0.2rem;
+    background-color: $color-principal;
 
     ul {
         margin: 0;
@@ -13,23 +10,20 @@ nav {
 
         li {
             display: inline-block;
-            padding-left: 1rem;
-            padding-right: 1rem;
+            padding: 0.5rem 1rem;
 
             a {
-                display: block;
-                padding: 0.5rem 0;
                 color: $color-suave;
                 text-decoration: none;
 
                 &:hover {
-                    color: $navbar-color-hover;
+                    color: #ffffff;
                 }
             }
 
             &.active a {
-                color: $navbar-color-hover;
-                font-weight: bolder;
+                color: #ffffff;
+                font-weight: bold;
             }
         }
     }

@@ -33,8 +33,8 @@
             <tbody>
                 <tr>
                     <td>Números</td>
-                    <td>8, 0.1rem, 960px</td>
-                    <td>$num-columnas, $border-width</td>
+                    <td>8, 1rem, 960px</td>
+                    <td>$num-columnas, $border-radius</td>
                 </tr>
                 <tr>
                     <td>Cadenas</td>
@@ -43,8 +43,8 @@
                 </tr>
                 <tr>
                     <td>Colores</td>
-                    <td>#333333, hsl(210, 46%, 43%)</td>
-                    <td>_colores.scss</td>
+                    <td>#333333, #3b6ca1</td>
+                    <td>_variables.scss</td>
                 </tr>
                 <tr>
                     <td>Booleanos</td>
@@ -53,13 +53,13 @@
                 </tr>
                 <tr>
                     <td>Listas</td>
-                    <td>Arial, Helvetica, sans-serif</td>
-                    <td>$colores-fondo</td>
+                    <td>Arial, sans-serif</td>
+                    <td>font-family en _base.scss</td>
                 </tr>
                 <tr>
                     <td>Mapas</td>
-                    <td>("medio": 768px)</td>
-                    <td>$breakpoints, $btn-colors</td>
+                    <td>("error": #c8372d)</td>
+                    <td>$btn-colors</td>
                 </tr>
                 <tr>
                     <td>null</td>
@@ -70,26 +70,17 @@
         </table>
 
         <h2>Variables</h2>
-        <p>Se declaran con <code>$nombre: valor;</code>. Si la variable está fuera de todo bloque es global, y si está dentro de un selector es local. Con <code>!default</code> la variable solo coge ese valor si no la han definido antes, así se puede cambiar desde fuera:</p>
-        <pre>$color-principal: hsl(210, 46%, 43%) !default;</pre>
+        <p>Se declaran con <code>$nombre: valor;</code>. Si está fuera de todo bloque es global y si está dentro de un selector es local.</p>
+        <pre>$color-principal: #3b6ca1;</pre>
 
         <h2>Interpolación</h2>
-        <p>Con <code>#{}</code> el resultado de una expresión pasa a formar parte del CSS: en selectores, en nombres de propiedades, en cadenas y en comentarios.</p>
+        <p>Con <code>#{}</code> se mete el valor de una variable dentro del CSS: en selectores, en cadenas y en comentarios.</p>
         <pre>.btn-#{$nombre} { ... }
-border: $border-width #{$border-style} $color-base;
-/* Web desarrollada por #{$autor} para el estudio de SASS */</pre>
-
-        <h2>Listas y @while</h2>
-        <p>Estas cajas salen de la lista <code>$colores-fondo</code>, recorrida con <code>@while</code> y la función <code>list.nth()</code>:</p>
-        <div class="row">
-            <div class="col-2"><div class="fondo-1 p-2 text-center">.fondo-1</div></div>
-            <div class="col-2"><div class="fondo-2 p-2 text-center">.fondo-2</div></div>
-            <div class="col-2"><div class="fondo-3 p-2 text-center">.fondo-3</div></div>
-            <div class="col-2"><div class="fondo-4 p-2 text-center">.fondo-4</div></div>
-        </div>
+border: 1px #{$border-style} $color-base;
+/* Web hecha por #{$autor} */</pre>
 
         <h2>Comentarios</h2>
-        <p>Los comentarios con <code>//</code> no salen en el CSS. Los de <code>/* */</code> sí, menos en el modo comprimido, y los de <code>/*! */</code> salen siempre. Los de <code>///</code> son para SassDoc, que con ellos genera la documentación de la carpeta <code>sassdoc</code>.</p>
+        <p>Los comentarios con <code>//</code> no salen en el CSS y los de <code>/* */</code> sí. Los de <code>///</code> son para SassDoc, que genera la documentación de la carpeta <code>sassdoc</code>.</p>
     </div>
 
     <footer>

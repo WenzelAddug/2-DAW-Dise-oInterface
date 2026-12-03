@@ -2,12 +2,12 @@
 
 Tarea opcional del tema 2.1 (Preprocesadores) de Diseño de Interfaces Web: hacer un proyecto con Sass, o retocar uno ya hecho, probando los conceptos vistos en la teoría.
 
-He retocado el proyecto de clase siguiendo la estructura del curso de OpenWebinars *Desarrollo FrontEnd con Sass y Gulp*: cada parte de la página está en su propio parcial y todo se une en `scss/styles.scss`. Los parciales están documentados con comentarios `///` para SassDoc.
+He retocado el proyecto de clase siguiendo la estructura del curso de OpenWebinars *Desarrollo FrontEnd con Sass y Gulp*: cada parte de la página está en su propio parcial y todo se importa en `scss/styles.scss`. Los parciales están documentados con comentarios `///` para SassDoc.
 
 ## Archivos
 
 - [`estudio-sass/index.html`](estudio-sass/index.html) y [`variables.html`](estudio-sass/variables.html): las páginas.
-- [`estudio-sass/scss/`](estudio-sass/scss): el código Sass (`_colores`, `_dimensiones`, `_funciones`, `_mixins`, `_base`, `_menu`, `_layout`, `_cards`, `_botones`, `_tablas`, `_utilities` y `_mensajes`).
+- [`estudio-sass/scss/`](estudio-sass/scss): el código Sass (`_variables`, `_funciones`, `_mixins`, `_base`, `_menu`, `_layout`, `_tarjetas`, `_botones`, `_tablas`, `_utilidades` y `_mensajes`).
 - [`estudio-sass/css/`](estudio-sass/css): el CSS generado.
 - [`estudio-sass/sassdoc/`](estudio-sass/sassdoc): la documentación generada con SassDoc.
 - [`estudio-sass/gulpfile.js`](estudio-sass/gulpfile.js): el workflow con Gulp (borrar, compilar el Sass y generar la documentación).
@@ -23,6 +23,8 @@ Para compilarlo otra vez, dentro de la carpeta `estudio-sass`:
 sass scss/styles.scss css/styles.css
 ```
 
+Sale un aviso de que `@import` está obsoleto en Dart Sass, pero compila bien.
+
 O con Gulp:
 
 ```bash
@@ -32,11 +34,11 @@ npx gulp
 
 ## Qué se trabaja
 
-- Variables con `!default`, tipos de datos, listas y mapas.
-- Interpolación en selectores, propiedades, cadenas y comentarios.
+- Variables, tipos de datos y mapas.
+- Interpolación en selectores, cadenas y comentarios.
 - Anidamiento, `&`, `&__sufijo` y propiedades anidadas.
 - `@if`, `@for`, `@each` y `@while`.
 - Funciones propias con `@function`.
-- Parciales con `@use`, `@extend` con un placeholder (`%btn`), `@at-root`, `@media`, `@debug`, `@warn` y `@error`.
-- Mixins con y sin parámetros (también opcionales).
+- Parciales con `@import`, `@extend` con un placeholder (`%btn`), `@at-root`, `@media`, `@debug` y `@warn`.
+- Mixins con y sin parámetros.
 - Documentación con SassDoc y workflow con Gulp.

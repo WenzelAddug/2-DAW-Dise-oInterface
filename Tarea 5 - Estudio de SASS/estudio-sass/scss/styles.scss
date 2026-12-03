@@ -1,16 +1,15 @@
 //// @author Wenzel Addug
 
-// Hoja principal del estudio de SASS.
-// Cada parte está en su parcial (archivo con _), como en el curso de OpenWebinars.
-// En el curso se usaba @import, pero en Dart Sass 1.108.2 está obsoleto
-// y da un aviso al compilar, así que uso @use.
-
-@use "../vendors/normalize";
-@use "base";
-@use "menu";
-@use "layout";
-@use "cards";
-@use "botones";
-@use "tablas";
-@use "utilities";
-@use "mensajes";
+// Archivo principal: importa todos los parciales
+@import "../vendors/normalize.css";
+@import "variables";
+@import "funciones";
+@import "mixins";
+@import "base";
+@import "menu";
+@import "layout";
+@import "tarjetas";
+@import "botones";
+@import "tablas";
+@import "utilidades";
+@import "mensajes";

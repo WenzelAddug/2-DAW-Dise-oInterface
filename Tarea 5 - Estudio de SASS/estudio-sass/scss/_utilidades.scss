@@ -1,0 +1,22 @@
+// Clases de utilidad
+
+.text-center {
+    text-align: center;
+}
+
+// .p-0 a .p-4 con @for
+@for $i from 0 through 4 {
+    .p-#{$i} {
+        padding: 0.5rem * $i;
+    }
+}
+
+// .m-1 a .m-3 con @while
+$i: 1;
+
+@while $i <= 3 {
+    .m-#{$i} {
+        margin-bottom: 1rem * $i;
+    }
+    $i: $i + 1;
+}

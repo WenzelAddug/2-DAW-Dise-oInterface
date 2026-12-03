@@ -1,0 +1,29 @@
+// Tarjetas
+
+.card {
+    margin: 0;
+    padding: 1rem;
+    border: 1px #{$border-style} $color-base;
+    border-radius: $border-radius;
+
+    &__numero {
+        @include caja-centrada($color-suave);
+        height: 5rem;
+        font-size: 2rem;
+        color: $color-principal;
+        transition: transform 1s;
+    }
+
+    &:hover .card__numero {
+        @include girar(360);
+    }
+
+    figcaption {
+        text-align: center;
+    }
+
+    // con @at-root sale .card.is-active
+    @at-root #{&}.is-active {
+        border: 3px solid $color-secundario;
+    }
+}

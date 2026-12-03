@@ -1,8 +1,4 @@
-// Tablas con columnas pares e impares de distinto color (@for, @if y función)
-
-@use "colores" as *;
-@use "dimensiones" as *;
-@use "funciones" as *;
+// Tablas con columnas de distinto color
 
 table {
     width: 100%;
@@ -13,9 +9,7 @@ th,
 td {
     padding: 0.5rem;
     text-align: left;
-    vertical-align: top;
     border: 1px solid #999999;
-    overflow-wrap: anywhere;   // si no, en el móvil la tabla se sale
 }
 
 th {
@@ -23,16 +17,8 @@ th {
     background-color: $color-principal;
 }
 
-/// Primera columna que se colorea
-/// @group tablas
-$inicio: 1;
-
-/// Hasta qué columna se colorea (con "to" no entra la última)
-/// @group tablas
-$fin: 6;
-
-@for $num from $inicio to $fin {
-    tbody tr td:nth-child(#{$num}) {
+@for $num from 1 through 3 {
+    tbody td:nth-child(#{$num}) {
         background-color: color-columna($num);
     }
 }

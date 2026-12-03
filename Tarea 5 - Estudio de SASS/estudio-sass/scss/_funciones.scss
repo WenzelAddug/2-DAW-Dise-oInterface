@@ -1,35 +1,21 @@
-// Funciones propias del proyecto
-
 @use "sass:math";
-@use "colores" as *;
-@use "dimensiones" as *;
 
-/// Devuelve el color de fondo de una columna según sea par o impar
-/// @parameter {number} $num - Número de la columna
+/// Devuelve el color de una columna según sea par o impar
+/// @parameter {number} $num - número de la columna
 /// @return {color}
 /// @group tablas
 @function color-columna($num) {
     @if $num % 2 == 0 {
-        @return $color-col-pares;
+        @return $color-suave;
     } @else {
-        @return $color-col-impares;
+        @return #ffffff;
     }
 }
 
-/// Devuelve el ancho en % de un elemento que ocupa $cols columnas
-/// En el curso se dividía con /, pero en Dart Sass está obsoleto y uso math.div()
-/// @parameter {number} $cols - Columnas que ocupa el elemento
-/// @parameter {number} $total [$num-columnas] - Columnas que tiene la fila
-/// @return {number} - El ancho en porcentaje
+/// Devuelve el ancho en % de una columna
+/// @parameter {number} $cols - columnas que ocupa
+/// @return {number}
 /// @group layout
-@function anchura-col($cols, $total: $num-columnas) {
-    @return math.percentage(math.div($cols, $total));
-}
-
-/// Pasa un tamaño en px a rem (sobre 16px)
-/// @parameter {number} $px - Tamaño en píxeles
-/// @return {number} - El tamaño en rem
-/// @group dimensiones
-@function px-a-rem($px) {
-    @return math.div($px, 16px) * 1rem;
+@function anchura-col($cols) {
+    @return math.percentage(math.div($cols, $num-columnas));
 }

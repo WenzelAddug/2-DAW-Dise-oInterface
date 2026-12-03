@@ -1,16 +1,9 @@
-// Mensajes al compilar con @debug y @warn (como _mensajes.scss del curso)
+// Mensajes al compilar
 
-@use "dimensiones" as *;
-@use "funciones" as *;
-
-/// Si es true, al compilar se ven los valores de prueba
-/// @group mensajes
-$modo-pruebas: true !default;
+$modo-pruebas: true;
 
 @if $modo-pruebas {
-    @debug "Columnas del layout: #{$num-columnas}";
     @debug "Ancho de .col-3: #{anchura-col(3)}";
-    @debug "24px son #{px-a-rem(24px)}";
 } @else {
     @warn "El modo de pruebas está desactivado";
 }

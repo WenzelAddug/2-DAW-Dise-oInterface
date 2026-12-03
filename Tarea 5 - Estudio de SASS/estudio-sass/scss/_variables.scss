@@ -1,0 +1,59 @@
+//// @author Wenzel Addug
+
+// Colores
+
+/// Color de fondo
+/// @group colores
+$color-fondo: #f0f0f0;
+
+/// Color del texto
+/// @group colores
+$color-base: #333333;
+
+/// Color principal
+/// @group colores
+$color-principal: #3b6ca1;
+
+/// Color secundario
+/// @group colores
+$color-secundario: #2e7a61;
+
+/// Color claro
+/// @group colores
+$color-suave: #dff5ea;
+
+// Colores de los botones
+
+/// @group botones
+$color-error: #c8372d;
+/// @group botones
+$color-warning: #ffc107;
+/// @group botones
+$color-accepted: #1c7c44;
+/// @group botones
+$color-normal: $color-principal;
+
+// Medidas
+
+/// Ancho del contenedor
+/// @group medidas
+$ancho-contenedor: 960px;
+
+/// Redondeado de los bordes
+/// @group medidas
+$border-radius: 1rem;
+
+/// Estilo del borde (lo uso con interpolación)
+/// @group medidas
+$border-style: "solid";
+
+/// Número de columnas del layout
+/// @group layout
+$num-columnas: 8;
+
+/// A partir de este ancho las columnas se ponen en fila
+/// @group layout
+$pantalla-media: 768px;
+
+/// Autor de la web
+$autor: "Wenzel Addug";
