@@ -1,46 +1,35 @@
 // EL CENTRO (página maquetada con FLEXBOX)
 .datos-rapidos {
-    @extend %columna; margin-top: 32px;
-    li { @extend %texto-pequeno; display: flex; align-items: center; gap: 16px; padding-left: 16px; border-left: 4px solid $naranja; }
-    strong { @extend %fuente-titulos; font-size: 3rem; font-weight: 800; line-height: 1; color: $cobalto; }
+    @extend %fila; margin-top: 32px;
+    li { @extend %texto-pequeno; padding-left: 16px; border-left: 4px solid $naranja; }
+    strong { @extend %fuente-titulos; display: block; font-size: 3rem; color: $cobalto; }
 }
 
 // historia: el último hito ("Hoy") va en naranja
-.hitos { @extend %columna; }
+.hitos { @extend %rejilla-pequena; }
 .hito {
     @extend %texto-pequeno; padding-top: 16px; border-top: 3px solid $cobalto-medio;
-    &-anio { @extend %fuente-titulos; margin-bottom: 8px; font-size: 1.75rem; font-weight: 700; color: $cobalto; }
+    &-anio { @extend %fuente-titulos; margin-bottom: 8px; font-size: 1.75rem; color: $cobalto; }
     &-hoy { border-top-color: $naranja; }
-    &-hoy .hito-anio { color: $naranja-oscuro; }
 }
 
-// familias profesionales (la mía lleva el borde naranja)
-.familias { @extend %columna; }
-.familia-cabecera { display: flex; align-items: center; justify-content: space-between; }
-.familia-ciclos dt { margin-top: 16px; }
-.familia-ciclos dd { margin-top: 6px; font-size: 0.875em; }
-.familia-mia { border: 2px solid $naranja; }
-
-// flex-wrap: las tarjetas bajan solas a la fila de abajo cuando no caben
-.instalaciones, .servicios { display: flex; flex-wrap: wrap; gap: 16px; }
-.instalaciones > article { flex: 1 1 260px; }
-.servicios > article { flex: 1 1 300px; border: none; }
-.otros-proyectos, .otros-proyectos ul { @extend %fila; }
-.otros-proyectos { margin-top: 40px; }
+// familias profesionales (la mía lleva el borde naranja), instalaciones y servicios
+.familias, .instalaciones, .servicios { @extend %rejilla; }
+.familia {
+    &-cabecera { @extend %fila; }
+    &-ciclos dt { margin-top: 16px; }
+    &-mia { border: 2px solid $naranja; }
+}
+.otros-proyectos {
+    @extend %fila; margin-top: 40px;
+    ul { @extend %fila; }
+}
 
 // DÓNDE ESTÁ
-.ubicacion { @extend %columna-grande; }
-.ubicacion-mapa img { border-radius: $radio; }
-.ubicacion-mapa figcaption { margin-top: 8px; }
-.ubicacion-datos { @extend %columna; align-items: flex-start; }
-.centro-nombre {
-    display: flex; align-items: center; gap: 16px;
-    img { width: 72px; padding: 6px; border: 1px solid $borde; border-radius: 10px; background-color: $blanco; }
+.ubicacion {
+    @extend %dos-columnas;
+    &-mapa, &-datos { @extend %mitad; }
+    &-mapa img { border-radius: $radio; }
+    &-datos { display: grid; justify-items: start; gap: 24px; }
 }
-.lista-contacto {
-    li { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; }
-    i { width: 20px; color: $cobalto; }
-    a { color: $tinta; }
-}
-.entorno { align-self: stretch; }
-.entorno h3 { margin-top: 0; }
+.centro-nombre { @extend %fila; }

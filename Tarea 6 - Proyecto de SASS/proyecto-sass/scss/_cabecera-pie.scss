@@ -1,55 +1,34 @@
 // CABECERA (sticky: se queda arriba al hacer scroll)
-.cabecera { position: sticky; top: 0; z-index: 50; background-color: $tinta; }
-.cabecera-contenido { display: flex; align-items: center; justify-content: space-between; height: $alto-cabecera; }
+.cabecera {
+    position: sticky; top: 0; z-index: 50; background-color: $tinta;
+    &-contenido { @extend %dos-columnas; gap: 8px 32px; padding: 12px 20px; }
+}
 .logo {
     display: flex; align-items: center; gap: 10px; color: $blanco; text-decoration: none;
     &-nombre { @extend %fuente-titulos; @extend %mayusculas; display: block; font-size: 1.375rem; }
-    &-centro { display: block; font-size: 0.75rem; line-height: 1.2; color: $cobalto-claro; }
+    &-centro { display: block; font-size: 0.75rem; color: $cobalto-claro; }
 }
 
-// MENÚ del móvil sin JavaScript: el checkbox no se ve y el label hace de botón
-.menu-check { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.menu-boton {
-    @include caja-centrada;
-    width: 44px; height: 44px; border: 1px solid rgba($blanco, 0.3); border-radius: 8px; color: $blanco; font-size: 1.375rem; cursor: pointer;
-}
-.icono-cerrar, .menu-check:checked + .menu-boton .icono-abrir { display: none; }
-.menu-check:checked + .menu-boton .icono-cerrar { display: inline-block; }
-.menu {
-    display: none; position: fixed; top: $alto-cabecera; left: 0; right: 0; bottom: 0;
-    flex-direction: column; justify-content: space-between; padding: 8px 20px 40px; background-color: $tinta;
-    .menu-check:checked ~ & { display: flex; }
-}
+// MENÚ: los enlaces en fila (en el móvil bajan debajo del logo)
 .menu-lista {
-    a {
-        @extend %fuente-titulos; @extend %mayusculas;
-        display: flex; align-items: center; justify-content: space-between; padding: 20px 0;
-        border-bottom: 1px solid rgba($blanco, 0.15); color: $blanco; font-size: 2.25rem; text-decoration: none;
-    }
-    i { font-size: 1.25rem; color: $naranja; }
-    .activo { color: $naranja; }
+    @extend %fila; gap: 8px 32px;
+    a { display: block; padding: 4px 0; border-bottom: 3px solid transparent; color: $blanco; font-weight: 700; text-decoration: none; }
+    a:hover { color: $cobalto-medio; }
+    .activo { border-bottom-color: $naranja; }
 }
-.menu-datos { font-size: 0.875rem; color: $cobalto-claro; }
-.menu-datos-centro { font-weight: 700; color: $blanco; }
 
 // MIGAS DE PAN
 .migas {
     padding: 12px 0; border-bottom: 1px solid $borde; background-color: $blanco; font-size: 0.875rem;
-    ol, li { display: flex; align-items: center; gap: 8px; }
-    i { font-size: 0.75rem; color: $cobalto; }
-    span { font-weight: 700; }
+    ol { @extend %fila; }
 }
 
 // PIE
 .pie {
     padding: 48px 0 32px; background-color: $tinta; color: $blanco; text-align: center;
-    .logo { text-align: left; }
     a { color: $blanco; }
-    &-contenido { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-    &-texto, &-creditos { max-width: 600px; font-size: 0.875rem; color: $cobalto-claro; }
-    &-menu, &-contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
-    &-menu a { font-weight: 700; }
-    &-contacto { font-size: 0.875rem; }
-    &-contacto i { margin-right: 6px; color: $naranja; }
-    &-legal { width: 100%; padding-top: 24px; border-top: 1px solid rgba($blanco, 0.3); font-size: 0.8125rem; }
+    &-contenido { display: grid; justify-items: center; gap: 24px; }
+    &-menu, &-contacto { @extend %fila; justify-content: center; }
+    &-texto, &-contacto, &-legal, &-creditos { max-width: 600px; font-size: 0.875rem; color: $cobalto-claro; }
+    &-legal { padding-top: 24px; border-top: 1px solid rgba($blanco, 0.3); }
 }

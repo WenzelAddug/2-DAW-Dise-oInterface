@@ -10,16 +10,14 @@ $peso: 700;
 
 // GENERAL
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; font-family: $fuente-texto; line-height: 1.6; color: $tinta; background-color: $nube; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: $cobalto; }
+a:focus { outline: 3px solid $naranja; outline-offset: 3px; }
 address { font-style: normal; }
-a:focus, .menu-check:focus + .menu-boton { outline: 3px solid $naranja; outline-offset: 3px; }
 .contenedor { max-width: $ancho-maximo; margin: 0 auto; padding: 0 20px; }
-.oculto { position: absolute; left: -9999px; }
 
 // "Saltar al contenido": está escondido arriba y aparece al pulsar Tab
 .saltar {
@@ -32,34 +30,38 @@ a:focus, .menu-check:focus + .menu-boton { outline: 3px solid $naranja; outline-
 %mayusculas { font-weight: 800; text-transform: uppercase; }
 %texto-pequeno { font-size: 0.875em; color: $texto-secundario; }
 h1, h2, h3, h4 { @extend %fuente-titulos; }
-h1, h2 { @extend %mayusculas; }
+h1, h2 { @extend %mayusculas; margin: 12px 0; }
 
 // tamaño de los títulos en el móvil (en Figma estaban en px)
 @each $titulo, $tamano in (h1: 48px, h2: 36px, h3: 28px) {
     #{$titulo} { font-size: rem($tamano); }
 }
-h4, .tarjeta h3, .razon h3, .etapa-smr h3 { font-size: rem(22px); }
-h1 { margin-bottom: 16px; }
-h2 { margin-bottom: 12px; }
-.titulo-display { @extend %fuente-titulos; @extend %mayusculas; margin: 24px 0; font-size: rem(60px); font-weight: 900; line-height: 0.92; }
+.titulo-display { margin: 24px 0; font-size: rem(60px); font-weight: 900; line-height: 0.92; }
 .entradilla { font-size: 1.125em; color: $texto-secundario; }
 figcaption { @extend %texto-pequeno; }
 
 // SECCIONES
-.seccion { padding: 64px 0; }
-.seccion-blanca { background-color: $blanco; }
-.seccion-azul { background-color: $cobalto; color: $blanco; }
-.seccion-azul .entradilla { color: $blanco; }
+.seccion {
+    padding: 64px 0;
+    &-blanca { background-color: $blanco; }
+    &-azul { background-color: $cobalto; }
+    &-azul, &-azul .entradilla { color: $blanco; }
+}
 .encabezado-seccion { max-width: 720px; margin-bottom: 40px; }
 
-// cajas que en el móvil van en columna, o en una fila que baja de línea
-%columna-grande { display: flex; flex-direction: column; gap: 40px; }
-%columna { display: flex; flex-direction: column; gap: 24px; }
+// cajas que se ponen en fila y bajan solas a la línea de abajo cuando no caben
+// (así casi no hacen falta media queries)
 %fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+%dos-columnas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 64px; }
+%mitad { flex: 1 1 400px; }
+%rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+%rejilla-pequena { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px 24px; padding-top: 24px; }
+%caja-oscura { padding: 24px; border-radius: $radio-grande; background-color: $tinta; color: $blanco; }
 
 // cabecera de "El centro" y "Mis estudios"
 .cabecera-pagina {
     padding: 32px 0 64px;
-    &-contenido { @extend %columna-grande; }
-    &-imagen img { width: 100%; height: 300px; object-fit: cover; border-radius: $radio; }
+    &-contenido { @extend %dos-columnas; }
+    &-texto, &-imagen { @extend %mitad; }
+    &-imagen img { width: 100%; height: 360px; object-fit: cover; border-radius: $radio; }
 }

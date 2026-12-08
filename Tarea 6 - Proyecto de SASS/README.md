@@ -2,7 +2,7 @@
 
 Tarea del tema 2.1 (Preprocesadores) de Diseño de Interfaces Web: hacer un pequeño proyecto con Sass usando el máximo de conceptos vistos. El tema es libre, pero se recomienda usar un prototipo ya hecho.
 
-He usado mi prototipo del tema 1, [Mi instituto](../1%C2%BAEVA/Mi%20Instituto%20Dise%C3%B1o%20Interface%20%28Fase2%29), y he pasado su hoja de estilos a Sass. Las páginas son las mismas; solo he quitado las animaciones para que el código sea más sencillo.
+He usado mi prototipo del tema 1, [Mi instituto](../1%C2%BAEVA/Mi%20Instituto%20Dise%C3%B1o%20Interface%20%28Fase2%29), y he pasado su hoja de estilos a Sass. Las tres páginas tienen el mismo contenido, pero he simplificado el diseño (sin animaciones y con menos adornos) para que el código sea más sencillo.
 
 ## Verlo publicado
 

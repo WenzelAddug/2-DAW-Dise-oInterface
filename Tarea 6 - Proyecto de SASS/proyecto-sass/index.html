@@ -36,26 +36,12 @@
                 </span>
             </a>
 
-            <!-- Menú del móvil: uso un checkbox oculto y su label como botón (sin JavaScript) -->
-            <input type="checkbox" id="menu-movil" class="menu-check">
-            <label for="menu-movil" class="menu-boton">
-                <i class="fa-solid fa-bars icono-abrir" aria-hidden="true"></i>
-                <i class="fa-solid fa-xmark icono-cerrar" aria-hidden="true"></i>
-                <span class="oculto">Abrir o cerrar el menú</span>
-            </label>
-
             <nav class="menu" aria-label="Menú principal">
                 <ul class="menu-lista">
-                    <li><a href="index.html" class="activo" aria-current="page">Inicio <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
-                    <li><a href="centro.html">El centro <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
-                    <li><a href="estudios.html">Mis estudios <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+                    <li><a href="index.html" class="activo" aria-current="page">Inicio</a></li>
+                    <li><a href="centro.html">El centro</a></li>
+                    <li><a href="estudios.html">Mis estudios</a></li>
                 </ul>
-                <!-- Esto solo se ve cuando el menú está abierto en el móvil -->
-                <div class="menu-datos">
-                    <p class="menu-datos-centro">IES Tetuán de las Victorias</p>
-                    <p>C/ Vía Límite, 14, 28029 Madrid</p>
-                    <p>91 314 67 06</p>
-                </div>
             </nav>
         </div>
     </header>
@@ -80,8 +66,6 @@
                 <aside class="ficha" aria-label="Mi ficha de jugador">
                     <div class="ficha-cabecera">
                         <span class="etiqueta etiqueta-naranja ficha-nivel">Nivel 3</span>
-                        <img class="ficha-escudo" src="img/logo-ies-tetuan.png" alt="Escudo del equipo: logotipo del IES Tetuán de las Victorias" width="76" height="48">
-                        <span class="ficha-curso">Curso 2026-2027</span>
                         <img class="ficha-foto" src="favicon/favicon.svg" alt="Mi favicono: un mando de videojuego con una W" width="120" height="120">
                     </div>
                     <div class="ficha-datos">
@@ -93,10 +77,6 @@
                             <li><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Ciclo actual</span> <strong>2º de DAW</strong></li>
                             <li><span><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Próximo objetivo</span> <strong>FFE en 2027</strong></li>
                         </ul>
-                        <div class="progreso">
-                            <p><span>Progreso en DAW</span> <strong>Curso 2 de 2</strong></p>
-                            <div class="barra" aria-hidden="true"><span class="barra-relleno"></span></div>
-                        </div>
                     </div>
                 </aside>
 
@@ -197,16 +177,7 @@
                      En el HTML va después del texto (primero se lee el título) y en el ordenador
                      la pongo a la izquierda con "order" en el CSS -->
                 <div class="favicono-muestra">
-                    <div class="pestana-barra">
-                        <p class="pestana"><img src="favicon/favicon-16.png" alt="" width="16" height="16"> Inicio | Mi instituto</p>
-                    </div>
                     <img class="favicono-grande" src="favicon/favicon.svg" alt="Mi favicono en grande" width="140" height="140">
-                    <ul class="favicono-tamanos">
-                        <li><img src="favicon/favicon-16.png" alt="" width="16" height="16"> 16 px</li>
-                        <li><img src="favicon/favicon-32.png" alt="" width="32" height="32"> 32 px</li>
-                        <li><img src="favicon/favicon-64.png" alt="" width="64" height="64"> 64 px</li>
-                        <li class="tamano-movil"><img src="favicon/apple-touch-icon.png" alt="" width="90" height="90"> 180 px (móvil)</li>
-                    </ul>
                 </div>
 
             </div>
@@ -231,7 +202,7 @@
                         <p>Erasmus+, AWS Academy, Cisco Networking Academy y empresas que colaboran con el centro para las prácticas.</p>
                     </article>
                     <article class="tarjeta">
-                        <span class="insignia insignia-tinta"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
+                        <span class="insignia"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
                         <h3>Mucha historia</h3>
                         <p>Abrió en 1933 y, según su propia historia, es el centro de FP en activo más antiguo de España.</p>
                     </article>

@@ -8,14 +8,10 @@
 // MIXINS
 // media queries mobile first
 @mixin pantalla($tamano) {
-    @if $tamano == movil-grande {
-        @media all and (min-width: $movil-grande) { @content; }
-    } @else if $tamano == tablet {
+    @if $tamano == tablet {
         @media all and (min-width: $tablet) { @content; }
     } @else if $tamano == portatil {
         @media all and (min-width: $portatil) { @content; }
-    } @else if $tamano == escritorio {
-        @media all and (min-width: $escritorio) { @content; }
     } @else {
         @warn "No existe el tamaño #{$tamano}";
     }
@@ -42,5 +38,5 @@
     &:hover { background-color: $color; color: $color-hover; }
 }
 
-// línea de "Mi camino": a la izquierda en el móvil y arriba en el ordenador
+// línea de arriba de cada nivel de "Mi camino"
 @mixin linea($lado, $estilo: solid, $color: $naranja) { border-#{$lado}: 3px $estilo $color; }

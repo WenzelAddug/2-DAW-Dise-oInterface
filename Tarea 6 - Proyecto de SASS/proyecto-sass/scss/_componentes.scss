@@ -3,44 +3,40 @@
 // BOTONES
 .boton {
     @include caja-centrada($display: inline-flex);
-    gap: 8px; min-height: 48px; padding: 10px 24px; border: 2px solid transparent; border-radius: 8px;
-    font-weight: 700; text-decoration: none; transition: 0.2s;
+    gap: 8px; padding: 10px 24px; border: 2px solid transparent; border-radius: 8px; font-weight: 700; text-decoration: none;
+    // el principal tiene una sombra dura, como la tecla de un mando
+    &-principal {
+        background-color: $naranja; color: $tinta; @include sombra(0, 4px);
+        &:hover { background-color: $naranja-oscuro; }
+    }
+    // el oscuro tiene borde y se rellena al pasar el ratón
+    &-oscuro { @include boton-borde($blanco, $tinta); }
 }
-
-// el principal tiene una sombra dura, como la tecla de un mando, y al pulsarlo se hunde
-.boton-principal {
-    background-color: $naranja; color: $tinta; @include sombra(0, 4px);
-    &:hover { background-color: $naranja-oscuro; transform: translateY(-2px); }
-    &:active { transform: translateY(3px); @include sombra(0, 1px); }
-}
-.boton-secundario { @include boton-borde($tinta, $blanco); }
-.boton-oscuro { @include boton-borde($blanco, $tinta); }
-.botones { display: flex; flex-direction: column; gap: 16px; }
+.botones { @extend %fila; }
 
 // ETIQUETAS: nombre, fondo y color del texto
-.etiqueta { display: inline-block; padding: 2px 12px; border-radius: $radio-grande; font: { size: 0.875rem; weight: 700; } }
-@each $nombre, $fondo, $texto in (naranja $naranja $tinta, azul $cobalto-claro $cobalto-oscuro, oscura $tinta $blanco, cobalto $cobalto $blanco) {
-    .etiqueta-#{$nombre} { background-color: $fondo; color: $texto; }
+.etiqueta {
+    display: inline-block; padding: 2px 12px; border-radius: $radio-grande; font: { size: 0.875rem; weight: 700; }
+    @each $nombre, $fondo, $texto in (naranja $naranja $tinta, azul $cobalto-claro $cobalto-oscuro) {
+        &-#{$nombre} { background-color: $fondo; color: $texto; }
+    }
+    &-neutra { background-color: $blanco; border: 1px solid $borde; color: $tinta; }
 }
-.etiqueta-neutra { background-color: $blanco; border: 1px solid $borde; }
 
-// INSIGNIAS: el cuadrado con el icono
+// INSIGNIAS: el cuadrado con el icono (los colores van en un mapa)
+$insignias: (azul: ($cobalto, $blanco), naranja: ($naranja, $tinta));
 .insignia {
     @include caja-centrada($cobalto-claro, inline-flex);
     flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; color: $cobalto; font-size: 1.25rem;
-}
-$insignias: (azul: ($cobalto, $blanco), naranja: ($naranja, $tinta), tinta: ($tinta, $naranja));
-@each $nombre, $colores in $insignias {
-    .insignia-#{$nombre} { background-color: list.nth($colores, 1); color: list.nth($colores, 2); }
+    @each $nombre, $colores in $insignias {
+        &-#{$nombre} { background-color: list.nth($colores, 1); color: list.nth($colores, 2); }
+    }
 }
 
-// TARJETAS: al pasar el ratón se levantan (solo si hay ratón)
+// TARJETAS: al pasar el ratón se levantan
 .tarjeta {
     padding: 24px; border: 1px solid $borde; border-radius: $radio; background-color: $blanco; color: $tinta;
-    h3, h4 { margin: 16px 0 8px; }
+    h3, h4 { margin: 16px 0 8px; font-size: rem(22px); }
     p { @extend %texto-pequeno; }
-}
-.tarjeta, .acceso { transition: transform 0.2s, box-shadow 0.2s; }
-@media (hover: hover) {
-    .tarjeta:hover, .acceso:hover { @include transformar(translate(-3px, -3px)); @include sombra(6px, 6px, $cobalto-medio); }
+    &:hover { @include transformar(translate(-3px, -3px)); @include sombra(6px, 6px, $cobalto-medio); }
 }

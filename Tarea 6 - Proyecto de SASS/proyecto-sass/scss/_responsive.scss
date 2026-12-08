@@ -1,20 +1,8 @@
-// MEDIA QUERIES (mobile first): todas al final, como en la fase 2
-@include pantalla(movil-grande) {
-    .botones, .datos-rapidos, .hitos { flex-direction: row; flex-wrap: wrap; }
-    .favicono-tamanos .tamano-movil { display: flex; }
-    .datos-rapidos li, .datos-rapidos strong { display: block; }
-    .hito { flex: 1 1 40%; }
-}
-
+// MEDIA QUERIES (mobile first): casi todo se coloca solo con flex-wrap y grid,
+// así que aquí solo queda lo que cambia en las pantallas grandes
 @include pantalla(tablet) {
-    .tarjetas-tres, .accesos, .etapa-smr { flex-direction: row; }
-    .tarjetas-tres > article, .acceso { flex: 1; }
-    .etapa-smr { align-items: center; }
-    // grids de 2 columnas: el módulo de DIW y el proyecto destacado ocupan las 2
-    .modulos, .proyectos, .aprendizajes { grid-template-columns: repeat(2, 1fr); }
+    // el módulo de DIW y el proyecto destacado ocupan 2 columnas
     .modulo--destacado, .proyecto--destacado { grid-column: span 2; }
-    .modulo--destacado { display: flex; align-items: flex-start; gap: 16px; }
-    .modulo--destacado .etiqueta { margin-top: 0; }
 }
 
 @include pantalla(portatil) {
@@ -22,68 +10,15 @@
     body { font-size: 1.125rem; }
     h1, .datos-rapidos strong { font-size: rem(72px); }
     h2 { font-size: rem(48px); }
-    h3 { font-size: rem(36px); }
-    h4, .tarjeta h3, .razon h3, .etapa-smr h3 { font-size: rem(24px); }
     .titulo-display { font-size: rem(96px); }
-    .seccion { padding: 96px 0; }
-
-    // cabecera: el menú va en fila y ya no hace falta la hamburguesa
-    .cabecera-contenido { height: 88px; }
-    .menu-check, .menu-boton, .menu-lista i, .menu-datos { display: none; }
-    .menu, .menu-check:checked ~ .menu { display: block; position: static; padding: 0; background: none; }
-    .menu-lista { display: flex; gap: 40px; }
-    .menu-lista a { padding: 8px 0; border-bottom: 3px solid transparent; font-family: $fuente-texto; font-size: 1rem; font-weight: 700; text-transform: none; }
-    .menu-lista a:hover { color: $cobalto-medio; }
-    .menu-lista .activo { border-bottom-color: $naranja; color: $blanco; }
-
-    // las cajas pasan a estar en fila
-    .hero-contenido, .cabecera-pagina-contenido, .favicono, .llamada { flex-direction: row; align-items: center; justify-content: space-between; gap: 64px; }
-    .familias, .ubicacion, .hitos { flex-direction: row; flex-wrap: nowrap; gap: 24px; }
-    .hero { padding: 96px 0 128px; }
-    .ficha { flex: 0 0 400px; }
-    .hero-texto { max-width: 560px; }
-    .cabecera-pagina { padding: 64px 0 96px; }
-    .cabecera-pagina-imagen, .ubicacion-mapa { flex: 0 0 46%; }
-    .cabecera-pagina-texto, .favicono-texto, .hito, .familias > article, .ubicacion-datos { flex: 1; }
-    .ubicacion { gap: 48px; }
-    .cabecera-pagina-imagen img { height: 420px; }
-    .acceso img { height: 260px; }
-    // el favicono va después en el HTML, pero con order lo pongo a la izquierda
-    .favicono-muestra { order: -1; flex: 0 0 42%; padding: 40px; }
-
-    // Mi camino: ahora la línea va arriba
-    .niveles { display: flex; padding-top: 24px; }
-    .nivel { flex: 1; margin: 0; padding: 40px 24px 0 0; border-left: none; @include linea(top); }
-    .nivel-actual, .nivel-bloqueado { @include linea(top, dashed, $cobalto-medio); }
-    .nivel-meta { border-top-color: transparent; }
-    .nivel-punto { top: -22px; left: 0; }
-    .servicios > article { flex-basis: 0; }
 
     // módulos: 3 columnas en 1º y 4 en 2º
-    .modulos { gap: 24px; }
     @for $curso from 1 through 2 {
         .modulos-#{$curso} { grid-template-columns: repeat($curso + 2, 1fr); }
     }
 
-    // proyectos con grid-template-areas: el destacado ocupa 2 x 2 y cada proyecto va a su área
-    .proyectos {
-        grid-template-columns: repeat(4, 1fr); gap: 24px;
-        grid-template-areas:
-            "destacado destacado halloween padel"
-            "destacado destacado netflix particulas"
-            "calculadora calculadora uml uml";
-    }
-    .proyecto--destacado { grid-area: destacado; padding: 32px; }
-    @each $proyecto in halloween, padel, netflix, particulas, calculadora, uml {
-        .proyecto-#{$proyecto} { grid-area: $proyecto; }
-    }
-    .proyecto-calculadora, .proyecto-uml { display: flex; align-items: flex-start; gap: 16px; }
-    .proyecto-calculadora h3, .proyecto-uml h3 { margin-top: 0; }
-    .llamada { padding: 56px; }
-    .llamada .botones { flex-shrink: 0; }
-}
-
-@include pantalla(escritorio) {
-    .hero-contenido, .favicono { gap: 96px; }
-    .ubicacion { gap: 64px; }
+    // proyectos: 4 columnas y el destacado ocupa 2 x 2
+    .proyectos { grid-template-columns: repeat(4, 1fr); }
+    .proyecto--destacado { grid-row: span 2; }
+    .proyecto-calculadora, .proyecto-uml { grid-column: span 2; }
 }

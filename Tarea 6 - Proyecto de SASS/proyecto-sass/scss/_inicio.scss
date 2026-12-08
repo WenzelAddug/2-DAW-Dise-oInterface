@@ -3,85 +3,60 @@
     padding: 40px 0 64px; color: $blanco;
     background: linear-gradient(162deg, $cobalto 70%, $naranja 70%, $naranja 71%, $cobalto 71%,
         $cobalto 74%, $cobalto-oscuro 74%, $cobalto-oscuro 88%, $cobalto 88%);
-    &-contenido { @extend %columna-grande; }
+    &-contenido { @extend %dos-columnas; }
+    &-texto { @extend %mitad; }
     &-entradilla { max-width: 540px; margin-bottom: 32px; font-size: 1.125em; }
 }
-.chip {
-    display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: $radio-grande; background-color: $cobalto-oscuro;
-    font: { size: 0.875rem; weight: 700; }
-    i { color: $naranja; }
-}
+.chip { display: inline-block; padding: 4px 14px; border-radius: $radio-grande; background-color: $cobalto-oscuro; font-weight: 700; }
 
 // FICHA DE JUGADOR (como las cartas de los juegos de fútbol)
-%fila-dato { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; font-size: 0.875rem; }
 .ficha {
-    width: 100%; max-width: 400px; overflow: hidden; border-radius: $radio-grande; background-color: $blanco; color: $tinta;
+    flex: 0 1 400px; overflow: hidden; border-radius: $radio-grande; background-color: $blanco; color: $tinta;
     @include sombra(12px, 12px, $naranja);
     &-cabecera { position: relative; @include caja-centrada($cobalto-claro); height: 200px; }
-    &-nivel, &-escudo, &-curso { position: absolute; top: 16px; left: 16px; }
-    &-escudo { top: 56px; width: 76px; height: 48px; padding: 4px 6px; border-radius: 8px; background-color: $blanco; object-fit: contain; }
-    &-curso { left: auto; right: 16px; font-size: 0.8125rem; font-weight: 700; color: $cobalto; }
-    &-foto { width: 120px; }
+    &-nivel { position: absolute; top: 16px; left: 16px; }
     &-datos { padding: 24px; }
     &-nombre { @extend %fuente-titulos; @extend %mayusculas; font-size: 2.5rem; }
     &-rol { @extend %texto-pequeno; padding-bottom: 16px; border-bottom: 1px solid $borde; }
-    &-lista { padding: 8px 0; }
-    &-lista li { @extend %fila-dato; }
-    &-lista span { color: $texto-secundario; }
-    &-lista i { width: 20px; color: $cobalto; }
+    &-lista li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.875rem; }
 }
-.progreso p { @extend %fila-dato; }
-.progreso strong { color: $cobalto; }
-.barra { height: 8px; overflow: hidden; border-radius: 4px; background-color: $cobalto-claro; }
-.barra-relleno { display: block; width: 55%; height: 100%; background-color: $naranja; }
 
-// MI CAMINO: en el móvil la línea va en vertical
+// MI CAMINO: cada nivel tiene una línea arriba (naranja si ya lo he hecho y discontinua si no)
+.niveles { @extend %rejilla-pequena; }
 .nivel {
-    position: relative; margin-left: 19px; padding: 0 0 32px 40px; @include linea(left);
+    position: relative; padding-top: 32px; @include linea(top);
     h3 { margin: 4px 0 8px; font-family: $fuente-texto; font-size: 1.125rem; }
+    &-actual, &-bloqueado { @include linea(top, dashed, $cobalto-medio); }
+    &-punto {
+        position: absolute; top: -22px; left: 0; width: 40px; height: 40px; border-radius: 50%; color: $blanco;
+        @include caja-centrada($cobalto);
+        // el nivel en el que estoy va en naranja (el & va al final)
+        .nivel-actual & { background-color: $naranja; color: $tinta; }
+    }
+    &-numero { @extend %texto-pequeno; }
+    &-anio { @extend %fuente-titulos; font-size: 1.5rem; color: $cobalto; }
+    &-texto { @extend %texto-pequeno; }
 }
-.nivel-actual, .nivel-bloqueado { @include linea(left, dashed, $cobalto-medio); }
-.nivel-meta { padding-bottom: 0; border-color: transparent; }
-.nivel-punto {
-    position: absolute; top: 0; left: -22px; width: 40px; height: 40px; border-radius: 50%; color: $blanco;
-    @include caja-centrada($cobalto);
-    // cambia según el estado del nivel (el & va al final)
-    .nivel-actual & { background-color: $naranja; color: $tinta; box-shadow: 0 0 0 4px $nube, 0 0 0 7px $naranja; }
-    .nivel-bloqueado & { border: 2px solid $cobalto-medio; background-color: $blanco; color: $texto-secundario; }
-    .nivel-meta & { background-color: $tinta; color: $naranja; }
-}
-.nivel-numero { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 700; color: $texto-secundario; }
-.nivel-anio {
-    @extend %fuente-titulos; font-size: 1.5rem; font-weight: 700; color: $cobalto;
-    .nivel-bloqueado &, .nivel-meta & { color: $texto-secundario; }
-}
-.nivel-texto { @extend %texto-pequeno; }
 
 // MI FAVICONO
-.favicono { @extend %columna-grande; }
-.favicono-muestra { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 24px; border-radius: $radio-grande; background-color: $cobalto-claro; }
-.pestana-barra { align-self: stretch; padding: 6px 6px 0; border-radius: 10px; background-color: $cobalto-medio; }
-.pestana { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px 8px 0 0; background-color: $blanco; font-size: 0.8125rem; }
-.favicono-grande { width: 140px; }
-.favicono-tamanos {
-    display: flex; align-items: flex-end; gap: 24px;
-    li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 0.75rem; }
-    .tamano-movil { display: none; }
+.favicono {
+    @extend %dos-columnas;
+    &-texto { @extend %mitad; }
+    &-muestra { @include caja-centrada($cobalto-claro); flex: 1 1 300px; padding: 40px; border-radius: $radio-grande; }
 }
 
 // las razones: el icono a la izquierda y el texto a la derecha
-.razones { @extend %columna; }
+.razones { display: grid; gap: 24px; }
 .razon {
     display: flex; align-items: flex-start; gap: 16px;
-    h3 { margin-bottom: 4px; }
+    h3 { margin-bottom: 4px; font-size: rem(22px); }
     p { @extend %texto-pequeno; }
 }
 
-// SIGUE EXPLORANDO
-.tarjetas-tres, .accesos { @extend %columna; }
+// POR QUÉ LO RECOMIENDO y SIGUE EXPLORANDO
+.tarjetas-tres, .accesos { @extend %rejilla; }
 .acceso {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; border-radius: $radio-grande; color: $blanco;
-    &-oscuro { background-color: $tinta; }
+    @extend %caja-oscura; display: grid; justify-items: start; gap: 12px;
     &-azul { background-color: $cobalto; }
     img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
 }
