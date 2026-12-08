@@ -8,6 +8,7 @@ on:
     paths:
       - "1ºEVA/Mi Instituto Diseño Interface (Fase2)/**"
       - "Tarea 6 - Proyecto de SASS/proyecto-sass/**"
+      - ".github/workflows/publicar.yml"
   # También se puede lanzar a mano desde la pestaña Actions
   workflow_dispatch:
 
@@ -23,10 +24,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Primer trabajo: junta las dos webs en una carpeta y la sube
+  preparar:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
@@ -43,6 +42,16 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # Segundo trabajo: publica lo que ha subido el primero.
+  # Va aparte (como en la plantilla de GitHub para Jekyll) para que la subida haya terminado del todo
+  publicar:
+    needs: preparar
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
