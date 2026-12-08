@@ -1,12 +1,13 @@
-# Publica la web "Mi instituto" en GitHub Pages cada vez que cambia algo en su carpeta
+# Publica la web "Mi instituto" y su versión con Sass (tarea 6) en GitHub Pages cada vez que cambia algo en sus carpetas
 name: Publicar la web
 
 on:
-  # Se ejecuta al subir a la rama main cambios de la carpeta de la web
+  # Se ejecuta al subir a la rama main cambios de la carpeta de la web o del proyecto de Sass
   push:
     branches: [main]
     paths:
       - "1ºEVA/Mi Instituto Diseño Interface (Fase2)/**"
+      - "Tarea 6 - Proyecto de SASS/proyecto-sass/**"
   # También se puede lanzar a mano desde la pestaña Actions
   workflow_dispatch:
 
@@ -32,10 +33,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
+      # La web de la fase 2 va en la raíz y la versión con Sass en /proyecto-sass
+      - name: Juntar las dos webs en una carpeta
+        run: |
+          mkdir _site
+          cp -r "1ºEVA/Mi Instituto Diseño Interface (Fase2)/." _site/
+          cp -r "Tarea 6 - Proyecto de SASS/proyecto-sass" _site/proyecto-sass
       - name: Subir la carpeta de la web
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "1ºEVA/Mi Instituto Diseño Interface (Fase2)"
+          path: _site
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
