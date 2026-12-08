@@ -1,0 +1,22 @@
+{
+  "name": "proyecto-sass",
+  "version": "1.0.0",
+  "description": "Mi instituto con Sass. Proyecto de SASS de Diseño de Interfaces Web (2º DAW)",
+  "scripts": {
+    "build": "gulp",
+    "watch": "gulp vigilar",
+    "sass": "sass --silence-deprecation=import scss/estilos.scss css/estilos.css",
+    "sass:min": "sass --style=compressed --no-source-map --silence-deprecation=import scss/estilos.scss css/estilos.min.css",
+    "sass:watch": "sass --watch --silence-deprecation=import scss/estilos.scss:css/estilos.css"
+  },
+  "author": "Wenzel Addug",
+  "license": "ISC",
+  "devDependencies": {
+    "del": "^6.1.1",
+    "gulp": "^5.0.1",
+    "gulp-rename": "^2.1.0",
+    "gulp-sass": "^6.0.1",
+    "sass": "^1.108.2",
+    "sassdoc": "^2.7.4"
+  }
+}

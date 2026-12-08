@@ -1,0 +1,238 @@
+@use "sass:map";
+
+/* EL CENTRO (página maquetada con FLEXBOX) */
+
+// Datos rápidos: en el móvil en columna y desde 576px en fila
+.datos-rapidos {
+    @extend %columna;
+    margin-top: 32px;
+
+    @include desde("movil-grande") {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    li {
+        @extend %texto-pequeno;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-left: 16px;
+        border-left: 4px solid aw-color("naranja");
+
+        @include desde("movil-grande") {
+            display: block;
+        }
+    }
+
+    strong {
+        @extend %fuente-titulos;
+        line-height: 1;
+        color: aw-color("cobalto");
+
+        font: {
+            size: aw-rem(48px);
+            weight: 800;
+        }
+
+        @include desde("movil-grande") {
+            display: block;
+        }
+
+        // en el ordenador, igual de grande que el h1
+        @include desde("portatil") {
+            font-size: aw-rem(map.get($titulos-pc, "h1"));
+        }
+    }
+}
+
+// Un poco de historia: los hitos en fila (en el móvil uno debajo de otro)
+.hitos {
+    @extend %columna;
+
+    @include desde("movil-grande") {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+.hito {
+    @extend %texto-pequeno;
+    padding-top: 16px;
+    border-top: 3px solid aw-color("cobalto-medio");
+
+    @include desde("movil-grande") {
+        flex: 1 1 40%;
+    }
+
+    @include desde("portatil") {
+        flex: 1;
+    }
+
+    &-anio {
+        @extend %fuente-titulos;
+        margin-bottom: 8px;
+        color: aw-color("cobalto");
+
+        font: {
+            size: aw-rem(28px);
+            weight: 700;
+        }
+    }
+
+    // el último hito ("Hoy") va en naranja
+    &-hoy {
+        border-top-color: aw-color("naranja");
+
+        .hito-anio {
+            color: aw-color("naranja-oscuro");
+        }
+    }
+}
+
+// Qué se puede estudiar: las tres familias profesionales
+.familias {
+    @extend %columna;
+
+    > article {
+        @include desde("portatil") {
+            flex: 1;
+        }
+    }
+}
+
+.familia-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.familia-ciclos {
+    dt {
+        margin-top: 16px;
+    }
+
+    dd {
+        margin-top: 6px;
+        font-size: 0.875em;
+    }
+}
+
+// Mi familia profesional lleva el borde naranja (el módulo de DIW lo hereda con @extend)
+.familia-mia {
+    border: 2px solid aw-color("naranja");
+}
+
+// En el ordenador las familias, los hitos y la ubicación van en una sola fila
+.familias, .hitos, .ubicacion {
+    @include desde("portatil") {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 24px;
+    }
+}
+
+// Instalaciones y servicios con flex-wrap: las tarjetas bajan solas a la fila de abajo cuando no caben
+.instalaciones, .servicios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.instalaciones > article {
+    flex: 1 1 260px;
+}
+
+.servicios > article {
+    flex: 1 1 300px;
+    border: none;
+
+    // en el ordenador los 4 servicios en la misma fila
+    @include desde("portatil") {
+        flex-basis: 0;
+    }
+}
+
+.otros-proyectos {
+    margin-top: 40px;
+}
+
+.otros-proyectos, .otros-proyectos ul {
+    @extend %fila-flexible;
+}
+
+/* DÓNDE ESTÁ: el mapa a la izquierda y los datos a la derecha */
+.ubicacion {
+    @extend %columna-grande;
+
+    @include desde("portatil") {
+        gap: 48px;
+    }
+
+    @include desde("escritorio") {
+        gap: 64px;
+    }
+
+    &-mapa {
+        @include desde("portatil") {
+            flex: 0 0 46%;
+        }
+
+        img {
+            border-radius: $radio-tarjeta;
+        }
+
+        figcaption {
+            margin-top: 8px;
+        }
+    }
+
+    &-datos {
+        @extend %columna;
+        align-items: flex-start;
+
+        @include desde("portatil") {
+            flex: 1;
+        }
+    }
+}
+
+.centro-nombre {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    img {
+        width: 72px;
+        padding: 6px;
+        border: 1px solid aw-color("borde");
+        border-radius: 10px;
+        background-color: aw-color("blanco");
+    }
+}
+
+.lista-contacto {
+    li {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 6px 0;
+    }
+
+    i {
+        width: 20px;
+        color: aw-color("cobalto");
+    }
+
+    a {
+        color: aw-color("tinta");
+    }
+}
+
+.entorno {
+    align-self: stretch;
+
+    h3 {
+        margin-top: 0;
+    }
+}

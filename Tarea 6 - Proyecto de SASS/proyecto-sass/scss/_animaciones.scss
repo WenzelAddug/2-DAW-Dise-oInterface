@@ -1,0 +1,310 @@
+/* ANIMACIONES (todas con CSS, sin JavaScript) */
+
+// Si en estilos.scss pongo $animaciones: false, Sass no genera nada de lo que hay dentro de este @if
+@if $animaciones {
+
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes llenar {
+        from {
+            width: 0;
+        }
+    }
+
+    // Aparece creciendo, con un pequeño rebote al final
+    @keyframes rebotar {
+        from {
+            opacity: 0;
+            transform: scale(0.6);
+        }
+        70% {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    // Sube y baja despacio, como si flotara
+    @keyframes flotar {
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+
+    // Gira a un lado y a otro (el mando del logo y el candado del nivel bloqueado)
+    @keyframes sacudir {
+        25% {
+            transform: rotate(-12deg);
+        }
+        75% {
+            transform: rotate(12deg);
+        }
+    }
+
+    // La foto se va descubriendo de izquierda a derecha
+    @keyframes descubrir {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    // El menú del móvil baja desde la cabecera
+    @keyframes bajar {
+        from {
+            opacity: 0;
+            transform: translateY(-16px);
+        }
+    }
+
+    // AL CARGAR LA PÁGINA
+
+    // Los textos de arriba entran uno detrás de otro (cada uno con un poco más de retraso)
+    .hero-texto > *,
+    .cabecera-pagina-texto > * {
+        animation: aparecer 0.6s ease-out both;
+    }
+
+    .hero-texto > * {
+        @include en-cascada(2, 4, 0.1s);
+    }
+
+    .cabecera-pagina-texto > * {
+        @include en-cascada(2, 3, 0.1s);
+    }
+
+    .chip i {
+        animation: sacudir 0.6s 0.9s;
+    }
+
+    // Ficha de jugador: llega la carta, le sale la sombra, aparecen los datos y al final se llena la barra
+    .ficha {
+        animation: repartir 0.7s 0.2s ease-out both, sacar-sombra 0.4s 0.9s ease-out both;
+
+        // Las dos animaciones de la ficha las escribo aquí, al lado de donde se usan.
+        // Con @at-root salen fuera de .ficha, en la raíz del CSS
+        @at-root {
+            // Entra desde abajo y un poco girada, como una carta que te reparten
+            @keyframes repartir {
+                from {
+                    opacity: 0;
+                    transform: translateY(60px) rotate(6deg);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) rotate(0);
+                }
+            }
+
+            // La sombra naranja sale cuando la carta ya ha llegado
+            @keyframes sacar-sombra {
+                from {
+                    box-shadow: 0 0 0 aw-color("naranja");
+                }
+            }
+        }
+
+        &-nivel {
+            animation: rebotar 0.5s 1s both;
+        }
+
+        &-foto {
+            animation: flotar 4s 1.5s ease-in-out infinite;
+        }
+
+        &-lista li {
+            animation: aparecer 0.4s ease-out both;
+            @include en-cascada(1, 4, 0.1s, 0.9s);
+        }
+    }
+
+    .barra-relleno {
+        animation: llenar 1.2s 1.4s ease-out both;
+    }
+
+    // Cabecera de El centro y Mis estudios: la foto se descubre y los datos entran con rebote
+    .cabecera-pagina-imagen img {
+        animation: descubrir 0.9s 0.2s ease-out both;
+    }
+
+    // Entra con rebote, uno detrás de otro (datos rápidos y recorrido)
+    %entra-rebotando {
+        animation: rebotar 0.5s both;
+        @include en-cascada(1, 3, 0.15s, 0.5s);
+    }
+
+    .datos-rapidos li, .recorrido li {
+        @extend %entra-rebotando;
+    }
+
+    // Menú del móvil: baja desde la cabecera, los enlaces entran de uno en uno y la X aparece con rebote
+    .menu-check:checked {
+        ~ .menu {
+            animation: bajar 0.3s ease-out;
+
+            li {
+                animation: aparecer 0.4s ease-out both;
+                @include en-cascada(2, 3, 0.08s);
+            }
+        }
+
+        + .menu-boton .icono-cerrar {
+            animation: rebotar 0.3s;
+        }
+    }
+
+    // Mi camino: del punto "Estás aquí" sale una onda que se repite
+    .nivel-actual .nivel-punto::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 3px solid aw-color("naranja");
+        border-radius: 50%;
+        animation: onda 1.8s ease-out infinite;
+
+        @at-root {
+            @keyframes onda {
+                from {
+                    opacity: 0.8;
+                    transform: scale(1);
+                }
+                to {
+                    opacity: 0;
+                    transform: scale(2);
+                }
+            }
+        }
+    }
+
+    // El favicono grande flota
+    .favicono-grande {
+        animation: flotar 4s ease-in-out infinite;
+    }
+
+    // TRANSICIONES: para que los cambios al pasar el ratón no sean de golpe
+    .saltar {
+        transition: top $duracion-rapida;
+    }
+
+    .menu-lista a, .pie a {
+        @include transicion($duracion-rapida, color, border-color);
+    }
+
+    .tarjeta, .acceso, .insignia, .boton i {
+        @include transicion($duracion-rapida, transform, box-shadow);
+    }
+
+    .navegador img {
+        transition: transform 0.6s;
+    }
+
+    // EFECTOS AL PASAR EL RATÓN (solo si hay ratón: en el móvil no)
+    @include con-raton {
+        .logo:hover img {
+            animation: sacudir 0.5s;
+        }
+
+        .boton:hover i {
+            @include transformar(translateY(-3px));
+        }
+
+        // Las tarjetas se levantan y les sale una sombra dura, como la de la ficha
+        .tarjeta:hover, .acceso:hover {
+            @include levantar("cobalto-medio");
+        }
+
+        .familia-mia:hover, .acceso-oscuro:hover {
+            @include sombra-dura(6px, $color: "naranja");
+        }
+
+        .servicios .tarjeta:hover, .acceso-azul:hover {
+            @include sombra-dura(6px, $color: "tinta");
+        }
+
+        .tarjeta:hover .insignia, .razon:hover .insignia, .etapa-smr:hover .insignia {
+            @include transformar(rotate(-8deg) scale(1.1));
+        }
+
+        // La captura de la web se acerca un poco, y el candado y la bandera de Mi camino se mueven
+        .proyecto--destacado:hover .navegador img {
+            @include transformar(scale(1.05));
+        }
+
+        .nivel-bloqueado:hover .nivel-punto i, .nivel-meta:hover .nivel-punto i {
+            animation: sacudir 0.5s;
+        }
+    }
+
+    // APARECER AL HACER SCROLL
+    // Con animation-timeline: view() la animación no avanza con el tiempo sino con el scroll.
+    // Con @supports solo se usa en los navegadores que lo entienden; en los demás todo se ve desde el principio.
+    // Uso "translate" en vez de "transform" para que no choque con el transform del hover de las tarjetas
+    @keyframes entrar {
+        from {
+            opacity: 0;
+            translate: 0 40px;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
+    @supports (animation-timeline: view()) {
+        // la lista de selectores sale de una variable con interpolación
+        #{$aparecen-al-bajar} {
+            animation: entrar linear both;
+
+            // propiedades anidadas: animation-timeline y animation-range
+            animation: {
+                timeline: view();
+                range: entry 0% entry 100%;
+            }
+        }
+
+        // Los que van en la misma fila empiezan cada uno un poco más tarde, para que entren en cascada
+        @each $fila, $total in $filas-cascada {
+            @for $i from 2 through $total {
+                .#{$fila} > :nth-child(#{$i}) {
+                    $retraso: ($i - 1) * 20%;
+                    animation-range: entry $retraso entry (100% + $retraso);
+                }
+            }
+        }
+    }
+
+    // CAMBIO DE PÁGINA: el contenido se funde en lugar de cambiar de golpe (Chrome, Edge y Safari)
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+/* ACCESIBILIDAD: si la persona tiene activado "reducir movimiento" en su sistema, quito las animaciones */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}

@@ -1,0 +1,16 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+
+// Mensajes que salen en la terminal al compilar. No generan CSS
+
+@if $modo-pruebas {
+    @debug "Colores de la paleta: #{list.length(map.keys($colores))} (el mapa es de tipo #{meta.type-of($colores)})";
+    @debug "Puntos de corte: #{map.values($puntos-corte)}";
+    @debug "Archivo de la fuente de los títulos: #{aw-nombre-archivo("Big Shoulders Display")}";
+    @debug "Retrasos de animación creados con @for: #{$total-retrasos}";
+}
+
+@if not $animaciones {
+    @warn "Las animaciones están desactivadas ($animaciones: false en estilos.scss)";
+}

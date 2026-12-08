@@ -1,0 +1,13 @@
+/* FUENTES */
+
+// Un @font-face por cada grosor de cada fuente (como el ejemplo de @font-face con @each de las recomendaciones).
+// El nombre del archivo lo saco con la función aw-nombre-archivo()
+@each $familia, $grosores in $fuentes {
+    @each $grosor in $grosores {
+        @font-face {
+            font-family: $familia;
+            src: url("../fonts/#{aw-nombre-archivo($familia)}-#{$grosor}.woff2");
+            font-weight: $grosor;
+        }
+    }
+}

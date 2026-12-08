@@ -1,0 +1,444 @@
+/* INICIO */
+
+// HERO: fondo azul con una franja diagonal (una línea naranja y una banda más oscura)
+.hero {
+    // variables locales: solo existen dentro de .hero
+    $azul: aw-color("cobalto");
+    $naranja: aw-color("naranja");
+    $oscuro: aw-color("cobalto-oscuro");
+    $linea: 70%; // donde empieza la línea naranja
+
+    padding: 40px 0 64px;
+    background: linear-gradient(162deg, $azul $linea, $naranja $linea, $naranja $linea + 1%, $azul $linea + 1%,
+        $azul $linea + 4%, $oscuro $linea + 4%, $oscuro $linea + 18%, $azul $linea + 18%);
+    color: aw-color("blanco");
+
+    @include desde("portatil") {
+        padding: 96px 0 128px;
+    }
+
+    &-contenido {
+        @extend %columna-grande;
+
+        @include desde("portatil") {
+            @include en-fila;
+        }
+
+        @include desde("escritorio") {
+            gap: 96px;
+        }
+    }
+
+    &-texto {
+        @include desde("portatil") {
+            max-width: 560px;
+        }
+    }
+
+    &-entradilla {
+        max-width: 540px;
+        margin-bottom: 32px;
+        font-size: 1.125em;
+    }
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border-radius: $radio-grande;
+    background-color: aw-color("cobalto-oscuro");
+
+    font: {
+        size: aw-rem(14px);
+        weight: 700;
+    }
+
+    i {
+        color: aw-color("naranja");
+    }
+}
+
+/* FICHA DE JUGADOR (como las cartas de los juegos de fútbol) */
+
+/// Fila con un dato a la izquierda y su valor a la derecha
+/// @group inicio
+%fila-dato {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    font-size: aw-rem(14px);
+}
+
+.ficha {
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    border-radius: $radio-grande;
+    background-color: aw-color("blanco");
+    color: aw-color("tinta");
+    @include sombra-dura(12px, $color: "naranja");
+
+    @include desde("portatil") {
+        flex: 0 0 400px;
+    }
+
+    &-cabecera {
+        position: relative;
+        @include caja-centrada("cobalto-claro");
+        height: 200px;
+    }
+
+    // el nivel, el escudo y el curso van colocados encima con position: absolute
+    &-nivel, &-escudo, &-curso {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+    }
+
+    &-escudo {
+        top: 56px;
+        width: 76px;
+        height: 48px;
+        padding: 4px 6px;
+        border-radius: $radio-boton;
+        background-color: aw-color("blanco");
+        object-fit: contain;
+    }
+
+    &-curso {
+        left: auto;
+        right: 16px;
+        color: aw-color("cobalto");
+
+        font: {
+            size: aw-rem(13px);
+            weight: 700;
+        }
+    }
+
+    &-foto {
+        width: 120px;
+    }
+
+    &-datos {
+        padding: 24px;
+    }
+
+    &-nombre {
+        @extend %fuente-titulos;
+        @extend %mayusculas;
+        font-size: aw-rem(40px);
+    }
+
+    &-rol {
+        @extend %texto-pequeno;
+        padding-bottom: 16px;
+        border-bottom: 1px solid aw-color("borde");
+    }
+
+    &-lista {
+        padding: 8px 0;
+
+        li {
+            @extend %fila-dato;
+        }
+
+        span {
+            color: aw-color("texto-secundario");
+        }
+
+        i {
+            width: 20px;
+            color: aw-color("cobalto");
+        }
+    }
+}
+
+.progreso {
+    p {
+        @extend %fila-dato;
+    }
+
+    strong {
+        color: aw-color("cobalto");
+    }
+}
+
+// Barra de progreso (la animación que la llena está en _animaciones.scss)
+.barra {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: aw-color("cobalto-claro");
+
+    &-relleno {
+        display: block;
+        width: 55%;
+        height: 100%;
+        background-color: aw-color("naranja");
+    }
+}
+
+/* MI CAMINO: en el móvil la línea va en vertical (borde izquierdo) y en el ordenador en horizontal (borde de arriba) */
+.niveles {
+    @include desde("portatil") {
+        display: flex;
+        padding-top: 24px;
+    }
+}
+
+.nivel {
+    position: relative;
+    margin-left: 19px;
+    padding: 0 0 32px 40px;
+    @include linea(left);
+
+    &-actual, &-bloqueado {
+        @include linea(left, dashed, "cobalto-medio");
+    }
+
+    &-meta {
+        padding-bottom: 0;
+        border-color: transparent;
+    }
+
+    h3 {
+        margin: 4px 0 8px;
+
+        font: {
+            family: $fuente-texto;
+            size: aw-rem(18px);
+        }
+    }
+
+    // En el ordenador la línea pasa arriba. Lo pongo al final para que gane a las reglas de arriba
+    @include desde("portatil") {
+        flex: 1;
+        margin: 0;
+        padding: 40px 24px 0 0;
+        border-left: none;
+        @include linea(top);
+
+        &-actual, &-bloqueado {
+            @include linea(top, dashed, "cobalto-medio");
+        }
+
+        &-meta {
+            border-top-color: transparent;
+        }
+    }
+}
+
+// El punto de cada nivel. Cambia según el estado del nivel
+.nivel-punto {
+    position: absolute;
+    top: 0;
+    left: -22px;
+    @include caja-centrada("cobalto");
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: aw-color("blanco");
+
+    // con el & al final sale .nivel-actual .nivel-punto
+    .nivel-actual & {
+        background-color: aw-color("naranja");
+        color: aw-color("tinta");
+        box-shadow: 0 0 0 4px aw-color("nube"), 0 0 0 7px aw-color("naranja");
+    }
+
+    .nivel-bloqueado & {
+        border: 2px solid aw-color("cobalto-medio");
+        background-color: aw-color("blanco");
+        color: aw-color("texto-secundario");
+    }
+
+    .nivel-meta & {
+        background-color: aw-color("tinta");
+        color: aw-color("naranja");
+    }
+
+    @include desde("portatil") {
+        top: -22px;
+        left: 0;
+    }
+}
+
+.nivel-numero {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: aw-color("texto-secundario");
+
+    font: {
+        size: aw-rem(13px);
+        weight: 700;
+    }
+}
+
+.nivel-anio {
+    @extend %fuente-titulos;
+    color: aw-color("cobalto");
+
+    font: {
+        size: aw-rem(24px);
+        weight: 700;
+    }
+
+    .nivel-bloqueado &,
+    .nivel-meta & {
+        color: aw-color("texto-secundario");
+    }
+}
+
+.nivel-texto {
+    @extend %texto-pequeno;
+}
+
+/* MI FAVICONO */
+.favicono {
+    @extend %columna-grande;
+
+    @include desde("portatil") {
+        @include en-fila;
+    }
+
+    @include desde("escritorio") {
+        gap: 96px;
+    }
+
+    &-texto {
+        @include desde("portatil") {
+            flex: 1;
+        }
+    }
+
+    &-muestra {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 24px;
+        border-radius: $radio-grande;
+        background-color: aw-color("cobalto-claro");
+
+        // en el HTML va después del texto, pero en el ordenador la pongo a la izquierda con order
+        @include desde("portatil") {
+            order: -1;
+            flex: 0 0 42%;
+            padding: 40px;
+        }
+    }
+
+    &-grande {
+        width: 140px;
+    }
+
+    &-tamanos {
+        display: flex;
+        align-items: flex-end;
+        gap: 24px;
+
+        li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: aw-rem(12px);
+        }
+
+        // el de 180 px solo cabe a partir de 576px
+        .tamano-movil {
+            display: none;
+
+            @include desde("movil-grande") {
+                display: flex;
+            }
+        }
+    }
+}
+
+// La pestaña del navegador dibujada con CSS
+.pestana-barra {
+    align-self: stretch;
+    padding: 6px 6px 0;
+    border-radius: 10px;
+    background-color: aw-color("cobalto-medio");
+}
+
+.pestana {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: $radio-boton $radio-boton 0 0;
+    background-color: aw-color("blanco");
+    font-size: aw-rem(13px);
+}
+
+// Razones del favicono: el icono a la izquierda y el texto a la derecha
+.razones {
+    @extend %columna;
+}
+
+.razon {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    h3 {
+        margin-bottom: 4px;
+    }
+
+    p {
+        @extend %texto-pequeno;
+    }
+}
+
+/* POR QUÉ LO RECOMIENDO Y SIGUE EXPLORANDO */
+.tarjetas-tres, .accesos {
+    @extend %columna;
+
+    @include desde("tablet") {
+        flex-direction: row;
+    }
+}
+
+.tarjetas-tres > article {
+    @include desde("tablet") {
+        flex: 1;
+    }
+}
+
+.acceso {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    border-radius: $radio-grande;
+    color: aw-color("blanco");
+
+    @include desde("tablet") {
+        flex: 1;
+    }
+
+    &-oscuro {
+        background-color: aw-color("tinta");
+    }
+
+    &-azul {
+        background-color: aw-color("cobalto");
+    }
+
+    img {
+        @include imagen-recortada(220px, 12px);
+
+        @include desde("portatil") {
+            height: 260px;
+        }
+    }
+}

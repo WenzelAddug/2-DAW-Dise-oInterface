@@ -1,0 +1,71 @@
+/* TEXTOS */
+
+// Placeholders: no salen en el CSS. Las clases que los usan con @extend se agrupan en una sola regla
+
+/// Fuente de los títulos (la usan los títulos, el logo, el menú, la ficha y los años)
+/// @group tipografia
+%fuente-titulos {
+    font-family: $fuente-titulos;
+    line-height: 1.05;
+}
+
+/// Títulos en mayúsculas
+/// @group tipografia
+%mayusculas {
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+h1, h2, h3, h4 {
+    @extend %fuente-titulos;
+}
+
+h1, h2 {
+    @extend %mayusculas;
+}
+
+// Tamaños de los títulos: en el móvil y en el ordenador
+@include encabezados($titulos-movil);
+
+@include desde("portatil") {
+    @include encabezados($titulos-pc);
+}
+
+h1 {
+    margin-bottom: 16px;
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+// El título grande del inicio ("Hola, soy Wenzel")
+.titulo-display {
+    @extend %fuente-titulos;
+    @extend %mayusculas;
+    margin: 24px 0;
+    font-size: aw-rem(60px);
+    font-weight: 900;
+    line-height: 0.92;
+
+    @include desde("portatil") {
+        font-size: aw-rem(96px);
+    }
+}
+
+// Los textos pequeños van en em para que crezcan cuando el body es más grande
+.entradilla {
+    font-size: 1.125em;
+    color: aw-color("texto-secundario");
+}
+
+/// Texto pequeño y gris (párrafos de las tarjetas, pies de foto...)
+/// @group tipografia
+%texto-pequeno {
+    font-size: 0.875em;
+    color: aw-color("texto-secundario");
+}
+
+figcaption {
+    @extend %texto-pequeno;
+}

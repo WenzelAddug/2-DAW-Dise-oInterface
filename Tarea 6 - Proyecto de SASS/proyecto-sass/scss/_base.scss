@@ -1,0 +1,85 @@
+/* COLORES: las variables de CSS las genera Sass a partir del mapa $colores */
+:root {
+    @each $nombre, $color in $colores {
+        --color-#{$nombre}: #{$color};
+    }
+}
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: $fuente-texto;
+    line-height: 1.6;
+    color: aw-color("tinta");
+    background-color: aw-color("nube");
+
+    // en el ordenador el texto es un poco más grande, como en la guía de estilo
+    @include desde("portatil") {
+        font-size: aw-rem(18px);
+    }
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+    margin: 0;
+}
+
+ul, ol {
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: aw-color("cobalto");
+}
+
+address {
+    font-style: normal;
+}
+
+// Contorno naranja para ver dónde está el foco cuando se usa el teclado
+a:focus,
+.menu-check:focus + .menu-boton {
+    outline: 3px solid aw-color("naranja");
+    outline-offset: 3px;
+}
+
+.contenedor {
+    max-width: $ancho-maximo;
+    margin: 0 auto;
+    padding: 0 $margen-lateral;
+}
+
+// Texto que solo lee el lector de pantalla
+.oculto {
+    position: absolute;
+    left: -9999px;
+}
+
+// "Saltar al contenido": está escondido arriba y aparece al pulsar Tab
+.saltar {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    z-index: 100;
+    padding: 10px 16px;
+    background-color: aw-color("naranja");
+    color: aw-color("tinta");
+
+    &:focus {
+        top: 16px;
+    }
+}
