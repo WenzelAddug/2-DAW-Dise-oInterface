@@ -1,160 +1,46 @@
-//// Mixins. Este parcial no genera CSS
-//// @author Wenzel Addug
+@use "sass:math";
 
-@use "sass:map";
-@use "sass:list";
+// FUNCIÓN: pasa de px (como en Figma) a rem
+@function rem($px) {
+    @return math.div($px, 16px) * 1rem;
+}
 
-// RESPONSIVE
-
-/// Media query mobile first: lo de dentro se aplica desde ese ancho de pantalla
-/// @parameter {string} $nombre - punto de corte del mapa $puntos-corte
-/// @content los estilos para ese ancho y más
-/// @throw El punto de corte no existe
-/// @group responsive
-/// @example scss
-///   .menu { @include desde("portatil") { display: block; } }
-@mixin desde($nombre) {
-    @if map.has-key($puntos-corte, $nombre) {
-        @media all and (min-width: map.get($puntos-corte, $nombre)) {
-            @content;
-        }
+// MIXINS
+// media queries mobile first
+@mixin pantalla($tamano) {
+    @if $tamano == movil-grande {
+        @media all and (min-width: $movil-grande) { @content; }
+    } @else if $tamano == tablet {
+        @media all and (min-width: $tablet) { @content; }
+    } @else if $tamano == portatil {
+        @media all and (min-width: $portatil) { @content; }
+    } @else if $tamano == escritorio {
+        @media all and (min-width: $escritorio) { @content; }
     } @else {
-        @error "El punto de corte #{$nombre} no existe. Usa uno de estos: #{map.keys($puntos-corte)}";
+        @warn "No existe el tamaño #{$tamano}";
     }
 }
 
-/// Efectos solo para pantallas con ratón (en el móvil no)
-/// @content los efectos al pasar el ratón
-/// @group responsive
-@mixin con-raton {
-    @media (hover: hover) {
-        @content;
-    }
-}
-
-// CAJAS
-
-/// Caja con el contenido centrado. Es el mixin caja-centrada de la presentación de clase,
-/// con align-items y con el display como parámetro
-/// @parameter {string} $fondo [null] - color de fondo (si es null no pone fondo)
-/// @parameter {string} $display [flex] - flex o inline-flex
-/// @group cajas
+// caja con el contenido centrado (de la presentación de clase)
 @mixin caja-centrada($fondo: null, $display: flex) {
-    display: $display;
-    align-items: center;
-    justify-content: center;
-    background-color: aw-color($fondo);
+    display: $display; align-items: center; justify-content: center; background-color: $fondo;
 }
 
-/// Pasa una caja de columna a fila (en pantallas grandes)
-/// @parameter {number} $hueco [64px] - separación entre los elementos
-/// @group cajas
-@mixin en-fila($hueco: 64px) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: $hueco;
-}
+// sombra dura, sin difuminar (como la tecla de un mando)
+@mixin sombra($x, $y, $color: $tinta) { box-shadow: $x $y 0 $color; }
 
-/// Imagen que rellena su caja sin deformarse
-/// @parameter {number} $alto - alto de la imagen
-/// @parameter {number} $radio [$radio-tarjeta] - redondeo de las esquinas
-/// @group cajas
-@mixin imagen-recortada($alto, $radio: $radio-tarjeta) {
-    width: 100%;
-    height: $alto;
-    object-fit: cover;
-    border-radius: $radio;
-}
-
-/// Línea de "Mi camino". El lado va con interpolación: en el móvil es border-left y en el ordenador border-top
-/// @parameter {string} $lado - left o top
-/// @parameter {string} $estilo [solid] - solid o dashed
-/// @parameter {string} $color ["naranja"] - color de la paleta
-/// @group cajas
-@mixin linea($lado, $estilo: solid, $color: "naranja") {
-    border-#{$lado}: 3px $estilo aw-color($color);
-}
-
-// EFECTOS
-
-/// Sombra dura, sin difuminar (como la tecla de un mando)
-/// @parameter {number} $x - desplazamiento a la derecha
-/// @parameter {number} $y [$x] - desplazamiento hacia abajo (si no lo pongo, el mismo que $x)
-/// @parameter {string} $color ["tinta"] - color de la paleta
-/// @group efectos
-@mixin sombra-dura($x, $y: $x, $color: "tinta") {
-    box-shadow: $x $y 0 aw-color($color);
-}
-
-/// Transformación con los prefijos de los navegadores (el mixin transformar de SASS III)
-/// @parameter {string} $propiedad - la transformación, por ejemplo rotate(10deg)
-/// @group efectos
+// mover o girar con los prefijos (ejemplo de SASS III)
 @mixin transformar($propiedad) {
     -webkit-transform: $propiedad;
     -ms-transform: $propiedad;
     transform: $propiedad;
 }
 
-/// Tarjeta que se levanta al pasar el ratón. Es un mixin que usa otros dos mixins
-/// @parameter {string} $color - color de la sombra
-/// @group efectos
-@mixin levantar($color) {
-    @include transformar(translate(-3px, -3px));
-    @include sombra-dura(6px, $color: $color);
+// botones con borde: se rellenan al pasar el ratón
+@mixin boton-borde($color, $color-hover) {
+    border-color: $color; color: $color;
+    &:hover { background-color: $color; color: $color-hover; }
 }
 
-/// Transición de varias propiedades con la misma duración. Admite cualquier número de propiedades
-/// @parameter {time} $duracion - lo que dura la transición
-/// @parameter {string} $propiedades... - propiedades que cambian
-/// @group efectos
-/// @example scss
-///   @include transicion(0.2s, color, border-color); // transition: color 0.2s, border-color 0.2s;
-@mixin transicion($duracion, $propiedades...) {
-    $lista: ();
-
-    @each $propiedad in $propiedades {
-        $lista: list.append($lista, $propiedad $duracion, $separator: comma);
-    }
-
-    transition: $lista;
-}
-
-/// Hijos que se animan uno detrás de otro: a cada uno le pone un poco más de retraso.
-/// Cuenta los retrasos que crea en $total-retrasos (con !global)
-/// @parameter {number} $desde - primer hijo
-/// @parameter {number} $hasta - último hijo
-/// @parameter {time} $paso - tiempo entre un hijo y el siguiente
-/// @parameter {time} $inicio [0s] - retraso del primero
-/// @require aw-retraso
-/// @group efectos
-@mixin en-cascada($desde, $hasta, $paso, $inicio: 0s) {
-    @for $i from $desde through $hasta {
-        &:nth-child(#{$i}) {
-            animation-delay: aw-retraso($i, $paso, $inicio);
-        }
-    }
-
-    $total-retrasos: $total-retrasos + $hasta - $desde + 1 !global;
-}
-
-// TEXTOS
-
-/// Tamaño de los títulos a partir de un mapa (como el mixin encabezados de SASS III).
-/// Los h3 de las tarjetas ($titulos-tarjeta) van con el tamaño del h4
-/// @parameter {map} $tamanos - etiqueta y tamaño en px
-/// @require aw-rem
-/// @group tipografia
-@mixin encabezados($tamanos) {
-    @each $etiqueta, $tamano in $tamanos {
-        @if $etiqueta == "h4" {
-            h4, #{$titulos-tarjeta} {
-                font-size: aw-rem($tamano);
-            }
-        } @else {
-            #{$etiqueta} {
-                font-size: aw-rem($tamano);
-            }
-        }
-    }
-}
+// línea de "Mi camino": a la izquierda en el móvil y arriba en el ordenador
+@mixin linea($lado, $estilo: solid, $color: $naranja) { border-#{$lado}: 3px $estilo $color; }

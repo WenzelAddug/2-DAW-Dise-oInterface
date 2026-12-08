@@ -1,148 +1,30 @@
-//// Variables de la web. Este parcial no genera CSS
-//// @author Wenzel Addug
-
 // COLORES (los mismos que en el prototipo de Figma)
+$tinta: #0E1433;
+$cobalto: #1F4FE0;
+$cobalto-oscuro: #173BB0;
+$cobalto-medio: #BFCDFA;
+$cobalto-claro: #E6ECFD;
+$naranja: #FF9F1C;
+$naranja-oscuro: #E88A00;
+$nube: #F4F6FB;
+$blanco: #FFFFFF;
+$texto-secundario: #4A5578;
+$borde: #D9DFEE;
 
-/// Paleta de la web. Con @each saco de aquí las variables de CSS (--color-tinta, --color-cobalto...)
-/// @type map
-/// @group colores
-$colores: (
-    "tinta": #0E1433,
-    "cobalto": #1F4FE0,
-    "cobalto-oscuro": #173BB0,
-    "cobalto-medio": #BFCDFA,
-    "cobalto-claro": #E6ECFD,
-    "naranja": #FF9F1C,
-    "naranja-oscuro": #E88A00,
-    "nube": #F4F6FB,
-    "blanco": #FFFFFF,
-    "texto-secundario": #4A5578,
-    "borde": #D9DFEE
-);
-
-// TIPOGRAFÍA
-
-/// Fuente de los títulos
-/// @type list
-/// @group tipografia
+// FUENTES
 $fuente-titulos: "Big Shoulders Display", Impact, sans-serif;
-
-/// Fuente del texto (muy fácil de leer)
-/// @type list
-/// @group tipografia
 $fuente-texto: "Atkinson Hyperlegible", Arial, sans-serif;
 
-/// Fuentes que tengo en la carpeta fonts y sus grosores
-/// @type map
-/// @group tipografia
-$fuentes: (
-    "Big Shoulders Display": (700, 800, 900),
-    "Atkinson Hyperlegible": (400, 700)
-);
-
-/// Tamaño de letra del navegador (lo uso para pasar de px a rem)
-/// @type number
-/// @group tipografia
-$tamano-base: 16px;
-
-/// Tamaño de los títulos en el móvil. Están en px como en Figma (el mixin encabezados los pasa a rem)
-/// @type map
-/// @group tipografia
-$titulos-movil: ("h1": 48px, "h2": 36px, "h3": 28px, "h4": 22px);
-
-/// Tamaño de los títulos en el ordenador
-/// @type map
-/// @group tipografia
-$titulos-pc: ("h1": 72px, "h2": 48px, "h3": 36px, "h4": 24px);
-
-/// Los h3 de estas cajas van con el tamaño del h4
-/// @type list
-/// @group tipografia
-$titulos-tarjeta: ".tarjeta h3", ".razon h3", ".etapa-smr h3";
-
 // MEDIDAS
-
-/// Ancho máximo del contenido
-/// @type number
-/// @group medidas
 $ancho-maximo: 1240px;
-
-/// Margen a los lados de la pantalla
-/// @type number
-/// @group medidas
-$margen-lateral: 20px;
-
-/// Alto de la cabecera en el móvil. El menú del móvil empieza justo debajo
-/// @type number
-/// @group medidas
 $alto-cabecera: 64px;
-
-/// Alto de la cabecera en el ordenador
-/// @type number
-/// @group medidas
-$alto-cabecera-pc: 88px;
-
-/// Redondeo de los botones
-/// @type number
-/// @group medidas
-$radio-boton: 8px;
-
-/// Redondeo de las tarjetas y las fotos
-/// @type number
-/// @group medidas
-$radio-tarjeta: 16px;
-
-/// Redondeo de las cajas grandes (ficha, accesos, llamada...)
-/// @type number
-/// @group medidas
+$radio: 16px;
 $radio-grande: 20px;
 
-// RESPONSIVE
+// PUNTOS DE CORTE (mobile first)
+$movil-grande: 576px;
+$tablet: 768px;
+$portatil: 992px;
+$escritorio: 1200px;
 
-/// Puntos de corte (mobile first), los mismos que en la fase 2
-/// @type map
-/// @group responsive
-$puntos-corte: (
-    "movil-grande": 576px,
-    "tablet": 768px,
-    "portatil": 992px,
-    "escritorio": 1200px
-);
-
-// ANIMACIONES
-
-/// Si es false, Sass no genera las animaciones. Tiene !default para poder cambiarla desde estilos.scss
-/// @type bool
-/// @group animaciones
-$animaciones: true !default;
-
-/// Duración de las transiciones cortas
-/// @type time
-/// @group animaciones
-$duracion-rapida: 0.2s;
-
-/// Elementos que aparecen al hacer scroll (.aprendizaje no hace falta: hereda de .razon con @extend)
-/// @type list
-/// @group animaciones
-$aparecen-al-bajar: ".encabezado-seccion", ".nivel", ".razon", ".favicono-muestra", ".tarjeta", ".acceso",
-    ".hito", ".etapa-smr", ".curso-titulo", ".proyecto--destacado", ".llamada", ".ubicacion-mapa", ".otros-proyectos";
-
-/// Filas cuyos elementos aparecen en cascada al hacer scroll: clase de la fila y número de hijos
-/// @type map
-/// @group animaciones
-$filas-cascada: ("niveles": 5, "tarjetas-tres": 3, "hitos": 5, "familias": 3, "accesos": 2, "servicios": 4);
-
-/// Cuenta los retrasos que crea el mixin en-cascada (lo cambio desde el mixin con !global)
-/// @type number
-/// @group animaciones
-$total-retrasos: 0;
-
-// OTRAS
-
-/// Si es true, salen mensajes con @debug al compilar. También tiene !default
-/// @type bool
-$modo-pruebas: true !default;
-
-/// Autor de la web (sale en el comentario del principio del CSS)
-/// @type string
 $autor: "Wenzel Addug";

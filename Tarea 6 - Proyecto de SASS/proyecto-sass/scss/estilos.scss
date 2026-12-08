@@ -1,35 +1,15 @@
-//// Archivo principal: la configuración y los @import de todos los parciales
-//// @author Wenzel Addug
+/* Mi instituto con SASS - Wenzel Addug, 2º DAW */
 
-// Se compila con:  sass scss/estilos.scss css/estilos.css
-// (o con Gulp, o con Live Sass Compiler en VS Code)
-
-// CONFIGURACIÓN
-// En _variables.scss estas dos variables tienen !default, así que mandan los valores de aquí
-$animaciones: true;
-$modo-pruebas: true;
-
-// Primero lo que no genera CSS: variables, funciones y mixins
+// Archivo principal: importa los parciales en orden
+// Para compilar: sass scss/estilos.scss css/estilos.css
 @import "variables";
-@import "funciones";
 @import "mixins";
-
-/*! Mi instituto con SASS - #{$autor}, 2º DAW (Diseño de Interfaces Web) */
-
-// Estilos generales
-@import "fuentes";
 @import "base";
-@import "tipografia";
 @import "componentes";
-@import "cabecera";
-@import "layout";
-
-// Una parte para cada página
+@import "cabecera-pie";
 @import "inicio";
 @import "centro";
 @import "estudios";
-@import "pie";
+@import "responsive";
 
-// Al final las animaciones y los mensajes de la terminal
-@import "animaciones";
-@import "mensajes";
+@debug "Hoja de estilos de #{$autor} compilada";
